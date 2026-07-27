@@ -120,8 +120,9 @@ export default function Article() {
         <p>
           Parfum tidak basi seperti makanan, tapi aromanya bisa berubah dan rusak seiring waktu.
           Umumnya bertahan 3 sampai 5 tahun, lebih lama kalau disimpan sejuk, gelap, dan tertutup
-          rapat. Extrait de parfum yang konsentrasinya tinggi cenderung lebih awet dibanding EDT yang
-          ringan.
+          rapat. <Link href="/journal/apa-itu-extrait-de-parfum">Extrait de parfum</Link> yang
+          konsentrasinya tinggi cenderung lebih awet dibanding{" "}
+          <Link href="/journal/perbedaan-edp-dan-edt">EDT</Link> yang ringan.
         </p>
       </section>
 

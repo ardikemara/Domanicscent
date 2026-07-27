@@ -115,7 +115,8 @@ export default function Article() {
         <p>
           Semua parfum Domanic adalah{" "}
           <Link href="/journal/apa-itu-extrait-de-parfum">extrait de parfum</Link>, konsentrasi
-          paling tinggi di dunia parfum, dengan aroma yang lebih dalam dan lebih tahan lama. Ditambah
+          paling tinggi di dunia parfum (<Link href="/journal/perbedaan-edp-dan-edt">dibanding EDP
+          dan EDT</Link>), dengan aroma yang lebih dalam dan lebih tahan lama. Ditambah
           tiap batch dimaserasi 2 sampai 4 minggu, kado ini terasa seperti sesuatu yang dibuat dengan
           niat, bukan produk massal. Semua Rp 329.000 untuk 50 ml, satu harga untuk empat pilihan.
         </p>

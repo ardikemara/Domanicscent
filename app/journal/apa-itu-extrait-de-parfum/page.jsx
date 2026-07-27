@@ -159,8 +159,10 @@ export default function Article() {
       <section className="infopage__item">
         <h2>Mulai dari mana?</h2>
         <p>
-          Kalau kamu baru mau coba extrait de parfum pertama, cara paling gampang adalah mulai dari
-          kepribadianmu, bukan dari daftar notes. <Link href="/persona">Ikut kuis singkat kami</Link>{" "}
+          Kalau kamu baru mau coba extrait de parfum pertama, cara paling gampang adalah{" "}
+          <Link href="/journal/cara-memilih-parfum-sesuai-kepribadian">mulai dari
+          kepribadianmu</Link>, bukan dari daftar notes. <Link href="/persona">Ikut kuis singkat
+          kami</Link>{" "}
           buat nemuin parfum yang sesuai kepribadianmu, atau langsung lihat{" "}
           <Link href="/#collection">empat extrait de parfum Domanic</Link>: Velvet Rum yang gourmand
           dan dalam, Lily Wood yang fresh buat sehari-hari, Whisper yang floral lembut, dan Oud

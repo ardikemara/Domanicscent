@@ -140,8 +140,9 @@ export default function Article() {
         <p>
           <Link href="/products/velvet-rum">Velvet Rum</Link> adalah cara Domanic membaca gourmand:
           dibuka rum yang hangat, diisi kopi dan dark chocolate yang pahit-manis, ditutup vanilla,
-          tonka, dan sandalwood yang dalam. Manisnya selalu dikawal sisi gelap, makanya dia terasa
-          dewasa dan sensual, bukan enek. Ini juga wangi di balik persona{" "}
+          tonka, dan sandalwood yang dalam. Sebagai{" "}
+          <Link href="/journal/apa-itu-extrait-de-parfum">extrait de parfum</Link>, manisnya selalu
+          dikawal sisi gelap dan bertahan lama, makanya dia terasa dewasa dan sensual, bukan enek. Ini juga wangi di balik persona{" "}
           <Link href="/journal/parfum-untuk-the-midnight-intellectual">The Midnight
           Intellectual</Link>: tenang di luar, dalam di dalam.
         </p>

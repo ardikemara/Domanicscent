@@ -143,7 +143,8 @@ export default function Article() {
         <h2>Parfum fresh dari Domanic: Lily Wood</h2>
         <p>
           Kalau kamu cari parfum fresh yang ringan buat sehari-hari tapi tetap tahan lama,{" "}
-          <Link href="/products/lily-wood">Lily Wood</Link> jawabannya. Fresh dan unisex, dibuka
+          <Link href="/products/lily-wood">Lily Wood</Link> jawabannya. Fresh dan{" "}
+          <Link href="/journal/parfum-unisex">unisex</Link>, dibuka
           litchi dan bergamot yang cerah, floral lembut di tengah, lalu mendarat di cedar dan{" "}
           <Link href="/journal/kamus-istilah-parfum#vetiver">vetiver</Link> yang membumi. Sebagai extrait de parfum yang dimaserasi 2 sampai 4 minggu, dia ringan tapi
           matang, bukan segar yang hilang sebelum siang.

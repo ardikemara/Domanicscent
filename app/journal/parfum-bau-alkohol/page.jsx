@@ -96,7 +96,9 @@ export default function Article() {
           <Link href="/journal/kamus-istilah-parfum#fixative">fixative</Link> yang memperlambat
           penguapannya. Hampir semua parfum semprot memakainya, jadi keberadaan
           alkohol itu normal. Masalahnya bukan ada atau tidaknya alkohol, tapi apakah dia sudah
-          menyatu dengan aromanya atau belum.
+          menyatu dengan aromanya atau belum. Makin tinggi konsentrasi minyaknya, makin kecil porsi
+          alkohol, jadi <Link href="/journal/perbedaan-edp-dan-edt">EDT dan EDP</Link> lebih rawan
+          terasa beralkohol dibanding extrait.
         </p>
       </section>
 

@@ -115,8 +115,9 @@ export default function Article() {
           duluan. Floral tanpa fondasi akan indah 30 menit lalu pergi. Solusinya: pilih floral yang
           ditopang base notes berat, vanilla,{" "}
           <Link href="/journal/kamus-istilah-parfum#sandalwood">sandalwood</Link>, musk,{" "}
-          <Link href="/journal/kamus-istilah-parfum#patchouli">patchouli</Link>, dan konsentrasi
-          tinggi. Prinsipnya
+          <Link href="/journal/kamus-istilah-parfum#patchouli">patchouli</Link>, dan{" "}
+          <Link href="/journal/perbedaan-edp-dan-edt">tingkat konsentrasi</Link> yang tinggi.
+          Prinsipnya
           sama dengan yang kami bahas di{" "}
           <Link href="/journal/parfum-wanita-tahan-lama">parfum wanita tahan lama</Link>: yang
           menahan wangi bukan bunganya, tapi apa yang ada di bawahnya.
@@ -163,8 +164,9 @@ export default function Article() {
 
       <div className="infopage__foot">
         <p>
-          Taksonomi keluarga aroma Domanic kini lengkap: fresh, gourmand, woody, floral, oud, dan
-          unisex. Temukan keluargamu lewat <Link href="/persona">kuis persona</Link>.
+          Taksonomi keluarga aroma Domanic kini lengkap: fresh, gourmand, woody, floral, oud, dan{" "}
+          <Link href="/journal/parfum-unisex">unisex</Link>. Temukan keluargamu lewat{" "}
+          <Link href="/persona">kuis persona</Link>.
         </p>
       </div>
     </article>
