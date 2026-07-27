@@ -5,6 +5,7 @@ import SiteChrome from "@/components/SiteChrome";
 import { CartProvider } from "@/components/cart/CartContext";
 import CartDrawer from "@/components/cart/CartDrawer";
 import Analytics from "@/components/Analytics";
+import AnalyticsGate from "@/components/AnalyticsGate";
 
 export const metadata = {
   metadataBase: new URL("https://www.domanicscent.com"),
@@ -38,7 +39,9 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <Analytics />
+        <AnalyticsGate>
+          <Analytics />
+        </AnalyticsGate>
         <CartProvider>
           <SiteChrome><Header /></SiteChrome>
           <main>{children}</main>
