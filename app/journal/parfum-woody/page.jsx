@@ -147,8 +147,9 @@ export default function Article() {
           <Link href="/products/lily-wood">Lily Wood</Link> adalah contoh kerja sama dua keluarga
           aroma: pembuka litchi dan bergamot yang <Link href="/journal/parfum-fresh">fresh</Link>,
           ditahan fondasi cashmeran, cedar, dan haitian vetiver yang woody. Hasilnya wangi yang
-          ringan di hidung tapi awet di kulit, segar tanpa cepat hilang. Namanya sendiri sudah
-          cerita: lily di atas, wood di bawah.
+          ringan di hidung tapi awet di kulit, segar tanpa cepat hilang, karena{" "}
+          <Link href="/journal/apa-itu-extrait-de-parfum">konsentrasi extrait</Link> menahan woody-nya
+          bertahan lama. Namanya sendiri sudah cerita: lily di atas, wood di bawah.
         </p>
       </section>
 

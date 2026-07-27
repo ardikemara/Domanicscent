@@ -139,7 +139,8 @@ export default function Article() {
       <section className="infopage__item">
         <h2>Bisakah satu parfum dipakai pagi dan malam?</h2>
         <p>
-          Bisa, kalau konsentrasinya tinggi dan strukturnya matang. Sebuah{" "}
+          Bisa, kalau <Link href="/journal/perbedaan-edp-dan-edt">konsentrasinya tinggi</Link> dan
+          strukturnya matang. Sebuah{" "}
           <Link href="/journal/apa-itu-extrait-de-parfum">extrait de parfum</Link> berkembang pelan
           dari top yang segar sampai base yang dalam, jadi satu botol bisa menemani dari pagi ke
           malam. Yang menentukan bukan jumlah parfum, tapi kualitasnya.

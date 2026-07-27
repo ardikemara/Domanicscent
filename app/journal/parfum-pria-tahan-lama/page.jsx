@@ -149,7 +149,8 @@ export default function Article() {
       <section className="infopage__item">
         <h2>Sebenarnya aroma tidak punya gender</h2>
         <p>
-          Label "parfum pria" itu soal marketing, bukan soal aroma. Yang menentukan cocok atau nggak
+          Label "parfum pria" itu soal marketing, bukan soal aroma, karena{" "}
+          <Link href="/journal/parfum-unisex">aroma tidak punya gender</Link>. Yang menentukan cocok atau nggak
           bukan gender, tapi karaktermu. Velvet Rum yang gourmand dan dalam atau Oud Majesty yang
           bold dan oud sama-sama tahan lama, dan keduanya soal siapa kamu, bukan soal kolom di rak
           toko. Cara paling jujur nemuin punyamu adalah{" "}

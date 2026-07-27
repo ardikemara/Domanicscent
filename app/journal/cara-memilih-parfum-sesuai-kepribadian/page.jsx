@@ -136,6 +136,8 @@ export default function Article() {
           sejalan. Yang tenang dan mendalam cenderung nyaman di gourmand dan woody yang hangat. Yang
           bebas dan spontan condong ke fresh dan floral ringan. Yang anggun cocok di floral lembut yang
           nggak berlebihan. Yang berani biasanya kuat di oud dan aroma yang berani ambil ruang.
+          Pendekatan ini sama dengan{" "}
+          <Link href="/journal/parfum-unisex">memilih lewat karakter, bukan gender</Link>.
         </p>
         <figure className="article__fig article__fig--notes">
           <img src="/images/journal/persona-artikel-notes.jpg" alt="Bahan aroma dari empat keluarga: biji kopi, bunga segar, kelopak floral lembut, dan kayu oud" width="960" height="960" loading="lazy" />

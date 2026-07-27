@@ -113,7 +113,8 @@ export default function Article() {
         </table>
         <p>
           Lebih lengkap di{" "}
-          <Link href="/journal/apa-itu-extrait-de-parfum">apa itu extrait de parfum</Link>.
+          <Link href="/journal/apa-itu-extrait-de-parfum">apa itu extrait de parfum</Link> dan{" "}
+          <Link href="/journal/perbedaan-edp-dan-edt">perbedaan EDP dan EDT</Link>.
         </p>
       </section>
 
@@ -147,7 +148,8 @@ export default function Article() {
       <section className="infopage__item">
         <h2>Sebenarnya aroma tidak punya gender</h2>
         <p>
-          "Parfum wanita" itu label rak toko, bukan aturan. Whisper yang floral lembut atau Lily Wood
+          "Parfum wanita" itu label rak toko, bukan aturan, dan banyak wangi terbaik justru{" "}
+          <Link href="/journal/parfum-unisex">parfum unisex</Link>. Whisper yang floral lembut atau Lily Wood
           yang fresh dengan fondasi woody sama-sama tahan lama, dan keduanya soal karaktermu, bukan
           gender. Cara paling jujur menemukan punyamu adalah{" "}
           <Link href="/persona">mulai dari kepribadian</Link>.

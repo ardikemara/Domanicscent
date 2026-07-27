@@ -177,7 +177,9 @@ export default function Article() {
           Ini juga alasan kenapa maserasi berhubungan langsung dengan ketahanan. Parfum yang belum
           dimaserasi punya molekul yang belum saling mengikat, dan molekul yang belum terikat
           menguap lebih cepat serta tidak merata di kulit. Karena itu parfum yang sudah dimaserasi
-          bertahan lebih lama. Kalau kamu mau wanginya makin awet lagi, lengkapi dengan{" "}
+          bertahan lebih lama, di atas faktor konsentrasi seperti{" "}
+          <Link href="/journal/perbedaan-edp-dan-edt">bedanya EDP dan EDT</Link>. Kalau kamu mau
+          wanginya makin awet lagi, lengkapi dengan{" "}
           <Link href="/journal/cara-pakai-parfum-biar-tahan-lama">cara pakai parfum biar tahan
           lama</Link>.
         </p>

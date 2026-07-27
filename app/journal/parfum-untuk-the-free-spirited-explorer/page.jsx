@@ -102,7 +102,9 @@ export default function Article() {
         <p>
           Fresh adalah keluarga aroma yang bersih dan lapang, biasanya dari floral ringan, green, dan
           sentuhan woody yang halus. Karakternya mudah dipakai ke mana saja dan nyaman dalam cuaca
-          panas, pas untuk kamu yang aktif dan mobile.
+          panas, pas untuk kamu yang aktif dan mobile. Ini juga{" "}
+          <Link href="/journal/parfum-unisex">notes yang netral gender</Link>, jadi Lily Wood nyaman
+          dipakai siapa saja.
         </p>
         <table className="article__table">
           <thead>
@@ -117,7 +119,8 @@ export default function Article() {
         <p>
           Meski wanginya ringan, Lily Wood tetap{" "}
           <Link href="/journal/apa-itu-extrait-de-parfum">extrait de parfum</Link>, jadi tetap tahan
-          lama di cuaca Indonesia. Tips biar makin awet ada di{" "}
+          lama di cuaca Indonesia, beda jauh dari{" "}
+          <Link href="/journal/perbedaan-edp-dan-edt">EDT biasa</Link>. Tips biar makin awet ada di{" "}
           <Link href="/journal/cara-pakai-parfum-biar-tahan-lama">cara pakai parfum biar tahan
           lama</Link>.
         </p>

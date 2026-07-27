@@ -103,7 +103,8 @@ export default function Article() {
           Vanilla memberi kehangatan yang menenangkan, sementara floral lembut memberi keanggunan.
           Gabungan keduanya menghasilkan wangi yang elegan dan intim, dekat ke kulit, bukan yang
           menyebar memenuhi ruangan. Ini sejalan dengan cara The Graceful Muse hadir: halus, tenang,
-          dan membekas.
+          dan membekas. Floral dan vanilla memang sering dianggap feminin, padahal itu{" "}
+          <Link href="/journal/parfum-unisex">cuma distereotipkan feminin</Link>, bukan aturan.
         </p>
         <table className="article__table">
           <thead>
