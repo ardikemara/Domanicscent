@@ -121,7 +121,7 @@ export default function Article() {
           <Link href="/journal/apa-itu-extrait-de-parfum">extrait de parfum</Link>, transisi antar{" "}
           <Link href="/journal/arti-top-middle-base-notes">lapisan notes</Link> terasa pelan dan
           kaya, persis seperti malam yang kamu nikmati tanpa buru-buru. Konsentrasi setinggi ini
-          yang membedakannya dari <Link href="/journal/perbedaan-edp-dan-edt">EDP dan EDT</Link>
+          yang membedakannya dari <Link href="/journal/perbedaan-edp-dan-edt">EDP dan EDT</Link>{" "}
           biasa.
         </p>
       </section>

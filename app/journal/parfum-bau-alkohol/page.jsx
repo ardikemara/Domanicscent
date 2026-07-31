@@ -137,7 +137,7 @@ export default function Article() {
         <h2>Cara Domanic mengatasinya</h2>
         <p>
           Semua parfum Domanic adalah{" "}
-          <Link href="/journal/apa-itu-extrait-de-parfum">extrait de parfum</Link> yang menjalani
+          <Link href="/journal/apa-itu-extrait-de-parfum">extrait de parfum</Link> yang menjalani{" "}
           <Link href="/journal/kamus-istilah-parfum#maserasi">maserasi</Link> 2 sampai 4 minggu
           sebelum dibotolkan. Kami sengaja menunggu supaya molekulnya
           menyatu dan alkoholnya tidak lagi terasa. Hasilnya wangi yang halus sejak semprotan
