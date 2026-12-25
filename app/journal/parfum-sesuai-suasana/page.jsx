@@ -33,7 +33,7 @@ export default function Article() {
       lead="Parfum sesuai suasana artinya memilih aroma berdasarkan di mana kamu berada dan seberapa dekat orang lain denganmu. Ruang ber-AC minta wangi yang bersih dan lembut, date malam minta yang hangat dan dekat, acara ramai memberi ruang buat yang berani."
       alt="Suasana kota di malam hari, menggambarkan memilih parfum sesuai suasana"
       faqs={faqs}
-      next={<>Lanjut baca: <Link href="/journal/rekomendasi-parfum-untuk-kantor-date-dan-acara">rekomendasi parfum untuk kantor, date, dan acara</Link>.</>}
+      next={<>Lanjut baca: <Link href="/journal/rekomendasi-parfum-untuk-kantor">rekomendasi parfum untuk kantor</Link>.</>}
     >
       <section className="infopage__item">
         <h2>Parfum apa untuk suasana apa?</h2>
@@ -53,22 +53,15 @@ export default function Article() {
       <section className="infopage__item">
         <h2>Kantor dan meeting</h2>
         <p>
-          Di ruang tertutup, orang tidak bisa menghindari wangimu. Pilih yang halus dan pakai secukupnya. Panduan lengkapnya ada di <Link href="/journal/parfum-untuk-kantor-ber-ac">parfum untuk kantor ber-AC</Link>.
+          Di ruang tertutup, orang tidak bisa menghindari wangimu. Mulai dari <Link href="/journal/parfum-untuk-kantor-ber-ac">parfum untuk kantor ber-AC</Link>, lalu lihat <Link href="/journal/parfum-untuk-meeting-dan-presentasi">parfum untuk meeting dan presentasi</Link>.
         </p>
       </section>
       <section className="infopage__item">
         <h2>Date dan acara malam</h2>
         <p>
-          Malam memberi ruang untuk aroma gourmand, woody, dan oud yang lebih dalam. Baca <Link href="/journal/parfum-untuk-date-malam">parfum untuk date malam</Link>, atau bandingkan <Link href="/journal/parfum-malam-dan-parfum-pagi">parfum malam dan parfum pagi</Link>.
+          Malam memberi ruang untuk aroma gourmand, woody, dan oud yang lebih dalam. Bandingkan di <Link href="/journal/parfum-malam-dan-parfum-pagi">parfum malam dan parfum pagi</Link>.
         </p>
       </section>
-      <section className="infopage__item">
-        <h2>Kenapa hasilnya bisa beda di tiap orang?</h2>
-        <p>
-          Kulit, suhu, dan cuaca ikut mengubah wangi. Penjelasannya di <Link href="/journal/kenapa-wangi-parfum-beda-di-tiap-orang">kenapa wangi parfum beda di tiap orang</Link>, dan soal jangkauan serta ketahanan ada di <Link href="/journal/apa-itu-sillage-dan-longevity">sillage dan longevity</Link>.
-        </p>
-      </section>
-
     </ArticleShell>
   );
 }

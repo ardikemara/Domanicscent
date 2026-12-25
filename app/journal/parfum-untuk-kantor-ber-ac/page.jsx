@@ -16,8 +16,8 @@ const faqs = [
     a: "Boleh, asal tipis. Untuk hari biasa yang lebih aman adalah aroma segar atau floral lembut.",
   },
   {
-    q: "Kenapa parfumku hilang di ruang AC?",
-    a: "AC membuat udara dan kulit lebih kering, sehingga aroma menguap dan terasa memudar. Pakai pelembap tanpa wangi sebelum parfum.",
+    q: "Aroma apa yang sebaiknya dihindari di kantor?",
+    a: "Yang sangat manis atau pekat kalau disemprot banyak, karena cepat memenuhi ruangan kecil.",
   },
   {
     q: "Kapan waktu terbaik menyemprot?",
@@ -30,10 +30,10 @@ export default function Article() {
     <ArticleShell
       meta={meta}
       h1="Parfum untuk Kantor Ber-AC: Wangi yang Tidak Mengganggu"
-      lead="Parfum untuk kantor sebaiknya segar atau lembut, dan dipakai secukupnya. Di ruang ber-AC udaranya berputar di tempat yang sama, jadi wangi yang terlalu berat cepat terasa mengganggu buat rekan kerja."
+      lead="Parfum untuk kantor ber-AC sebaiknya segar atau lembut, dan dipakai secukupnya. Udara di ruangan berputar di tempat yang sama, jadi wangi yang terlalu berat cepat terasa mengganggu buat rekan kerja."
       alt="Perempuan berjalan di ruang terang dan tenang, menggambarkan parfum untuk kantor"
       faqs={faqs}
-      next={<>Lanjut baca: <Link href="/journal/parfum-untuk-date-malam">parfum untuk date malam</Link>.</>}
+      next={<>Lanjut baca: <Link href="/journal/parfum-untuk-meeting-dan-presentasi">parfum untuk meeting dan presentasi</Link>.</>}
     >
       <section className="infopage__item">
         <h2>Parfum apa yang cocok untuk ruang ber-AC?</h2>
@@ -54,16 +54,15 @@ export default function Article() {
       <section className="infopage__item">
         <h2>Cara pakai supaya sopan tapi awet</h2>
         <p>
-          Semprot di kulit yang lembap, jangan digosok, dan jaga jumlahnya. Panduan lengkapnya di <Link href="/journal/cara-pakai-parfum-biar-tahan-lama">cara pakai parfum biar tahan lama</Link>.
+          Semprot di kulit yang lembap, jangan digosok, dan jaga jumlahnya. Panduan lengkapnya di <Link href="/journal/cara-pakai-parfum-biar-tahan-lama">cara pakai parfum biar tahan lama</Link>. Kalau wanginya cepat pudar, baca <Link href="/journal/kenapa-parfum-cepat-hilang-di-ruang-ac">kenapa parfum cepat hilang di ruang AC</Link>.
         </p>
       </section>
       <section className="infopage__item">
         <h2>Seberapa jauh wangimu terasa?</h2>
         <p>
-          Untuk kantor, targetnya tercium saat orang mendekat, bukan dari ujung ruangan. Istilahnya <Link href="/journal/kamus-istilah-parfum#projection">projection</Link>, dan bedanya dengan ketahanan ada di <Link href="/journal/apa-itu-sillage-dan-longevity">sillage dan longevity</Link>. Pilihan lain ada di <Link href="/journal/rekomendasi-parfum-untuk-kantor-date-dan-acara">rekomendasi parfum per suasana</Link>, atau lihat <Link href="/journal/parfum-sesuai-suasana">panduan parfum sesuai suasana</Link>.
+          Targetnya tercium saat orang mendekat, bukan dari ujung ruangan. Istilahnya <Link href="/journal/kamus-istilah-parfum#projection">projection</Link>. Pilihan produknya ada di <Link href="/journal/rekomendasi-parfum-untuk-kantor">rekomendasi parfum untuk kantor</Link>, atau lihat <Link href="/journal/parfum-sesuai-suasana">panduan parfum sesuai suasana</Link>.
         </p>
       </section>
-
     </ArticleShell>
   );
 }
