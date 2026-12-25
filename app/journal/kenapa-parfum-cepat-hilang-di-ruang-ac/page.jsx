@@ -31,7 +31,7 @@ export default function Article() {
       meta={meta}
       h1="Kenapa Parfum Cepat Hilang di Ruang AC?"
       lead="Parfum terasa cepat hilang di ruang AC karena dua hal: AC membuat udara dan kulit lebih kering, dan hidungmu cepat terbiasa dengan wangimu sendiri. Kadang parfumnya masih ada, kamu saja yang sudah tidak sadar."
-      alt="Perempuan berjalan di ruang terang, menggambarkan wangi parfum di ruang ber-AC"
+      alt="Mencium pergelangan tangan di ruang ber-AC, di samping parfum Domanic Whisper"
       faqs={faqs}
       next={<>Lanjut baca: <Link href="/journal/parfum-untuk-kantor-ber-ac">parfum untuk kantor ber-AC</Link>.</>}
     >

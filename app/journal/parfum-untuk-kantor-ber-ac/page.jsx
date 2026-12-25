@@ -31,7 +31,7 @@ export default function Article() {
       meta={meta}
       h1="Parfum untuk Kantor Ber-AC: Wangi yang Tidak Mengganggu"
       lead="Parfum untuk kantor ber-AC sebaiknya segar atau lembut, dan dipakai secukupnya. Udara di ruangan berputar di tempat yang sama, jadi wangi yang terlalu berat cepat terasa mengganggu buat rekan kerja."
-      alt="Perempuan berjalan di ruang terang dan tenang, menggambarkan parfum untuk kantor"
+      alt="Parfum untuk kantor ber-AC, Domanic Lily Wood di meja saat bekerja"
       faqs={faqs}
       next={<>Lanjut baca: <Link href="/journal/parfum-untuk-meeting-dan-presentasi">parfum untuk meeting dan presentasi</Link>.</>}
     >

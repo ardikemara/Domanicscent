@@ -31,7 +31,7 @@ export default function Article() {
       meta={meta}
       h1="Etika Pakai Parfum di Kantor"
       lead="Aturan paling gampang: wangimu cukup tercium saat orang berdekatan, bukan memenuhi ruangan. Semprot di rumah, jangan di meja kerja."
-      alt="Pria memandang lampu kota, menggambarkan sikap tenang dalam memakai parfum di kantor"
+      alt="Parfum Domanic Lily Wood disiapkan di rumah sebelum berangkat ke kantor"
       faqs={faqs}
       next={<>Lanjut baca: <Link href="/journal/rekomendasi-parfum-untuk-kantor">rekomendasi parfum untuk kantor</Link>.</>}
     >

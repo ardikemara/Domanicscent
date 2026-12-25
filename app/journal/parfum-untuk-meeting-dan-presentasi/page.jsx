@@ -31,7 +31,7 @@ export default function Article() {
       meta={meta}
       h1="Parfum untuk Meeting dan Presentasi"
       lead="Parfum untuk meeting sebaiknya rapi dan berkarakter, tapi tidak mendahului kamu masuk ruangan. Whisper untuk kesan tenang, Oud Majesty (tipis) untuk kesan tegas."
-      alt="Pria berdiri di balkon gedung, menggambarkan percaya diri sebelum presentasi"
+      alt="Parfum untuk meeting, Domanic Oud Majesty di meja ruang rapat"
       faqs={faqs}
       next={<>Lanjut baca: <Link href="/journal/etika-pakai-parfum-di-kantor">etika pakai parfum di kantor</Link>.</>}
     >

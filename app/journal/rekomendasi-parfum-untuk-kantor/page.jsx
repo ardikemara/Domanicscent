@@ -31,7 +31,7 @@ export default function Article() {
       meta={meta}
       h1="Rekomendasi Parfum untuk Kantor"
       lead="Rekomendasi parfum untuk kantor dari Domanic: Lily Wood untuk harian, Whisper untuk yang suka lembut, dan Oud Majesty (tipis saja) untuk hari presentasi. Ketiganya extrait de parfum 50 ml, Rp 329.000."
-      alt="Suasana dermaga di siang hari, menggambarkan parfum segar untuk kantor"
+      alt="Parfum kantor Domanic Lily Wood, Whisper, dan Oud Majesty di meja kerja"
       faqs={faqs}
       next={<>Belum yakin? Coba <Link href="/persona">kuis persona</Link>.</>}
     >

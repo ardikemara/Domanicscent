@@ -31,7 +31,7 @@ export default function Article() {
       meta={meta}
       h1="Parfum Sesuai Suasana: Panduan untuk Kantor, Date, dan Acara"
       lead="Parfum sesuai suasana artinya memilih aroma berdasarkan di mana kamu berada dan seberapa dekat orang lain denganmu. Ruang ber-AC minta wangi yang bersih dan lembut, date malam minta yang hangat dan dekat, acara ramai memberi ruang buat yang berani."
-      alt="Suasana kota di malam hari, menggambarkan memilih parfum sesuai suasana"
+      alt="Botol Domanic Velvet Rum di meja kerja kayu dengan pemandangan kota sore hari"
       faqs={faqs}
       next={<>Lanjut baca: <Link href="/journal/rekomendasi-parfum-untuk-kantor">rekomendasi parfum untuk kantor</Link>.</>}
     >

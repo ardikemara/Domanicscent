@@ -13,7 +13,7 @@ export function articleMetadata(meta) {
       title: meta.title,
       description: meta.description,
       publishedTime: meta.date,
-      images: [{ url: meta.image, width: 1376, height: 768 }],
+      images: [{ url: meta.image, width: 1600, height: 893 }],
     },
     twitter: { card: "summary_large_image" },
   };
@@ -52,7 +52,7 @@ export default function ArticleShell({ meta, h1, lead, alt, faqs, next, children
       <p className="article__meta">{meta.dateDisplay} · {meta.readTime} baca</p>
       <p className="infopage__lead">{lead}</p>
       <figure className="article__fig">
-        <img src={meta.image} alt={alt} width="1376" height="768" />
+        <img src={meta.image} alt={alt} width="1600" height="893" />
       </figure>
       {children}
       <ArticleProductCta />
