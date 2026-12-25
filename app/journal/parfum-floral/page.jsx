@@ -150,6 +150,24 @@ export default function Article() {
         </p>
       </section>
 
+      <section className="infopage__item">
+        <h2>Contoh parfum floral klasik dunia</h2>
+        <p>Buat patokan, ini contoh yang banyak dikenal:</p>
+        <table className="article__table">
+          <thead>
+            <tr><th>Parfum</th><th>Ciri</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Chanel N°5 Eau de Parfum</td><td>Rose dan jasmine dengan aldehyde</td></tr>
+            <tr><td>Gucci Bloom Eau de Parfum</td><td>Tuberose, jasmine, rangoon creeper</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Merek di atas milik pemiliknya masing-masing dan tidak berafiliasi dengan Domanic. Notes
+          merujuk listing publik dan bisa berbeda antar versi.
+        </p>
+      </section>
+
       <ArticleProductCta />
 
       <section className="infopage__item article__faq">

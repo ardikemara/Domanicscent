@@ -153,6 +153,24 @@ export default function Article() {
         </p>
       </section>
 
+      <section className="infopage__item">
+        <h2>Contoh parfum woody klasik dunia</h2>
+        <p>Buat patokan, ini contoh yang banyak dikenal:</p>
+        <table className="article__table">
+          <thead>
+            <tr><th>Parfum</th><th>Ciri</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Tom Ford Oud Wood</td><td>Oud, sandalwood, vetiver</td></tr>
+            <tr><td>Acqua di Giò pour Homme (Armani)</td><td>Segar marine dengan dasar kayu dan patchouli</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Merek di atas milik pemiliknya masing-masing dan tidak berafiliasi dengan Domanic. Notes
+          merujuk listing publik dan bisa berbeda antar versi.
+        </p>
+      </section>
+
       <ArticleProductCta />
 
       <section className="infopage__item article__faq">
