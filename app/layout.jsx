@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SiteChrome from "@/components/SiteChrome";
 import { CartProvider } from "@/components/cart/CartContext";
+import WaButton from "@/components/WaButton";
 import CartDrawer from "@/components/cart/CartDrawer";
 import Analytics from "@/components/Analytics";
 import AnalyticsGate from "@/components/AnalyticsGate";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }) {
           <main>{children}</main>
           <SiteChrome>
             <Footer />
+            <WaButton />
             <CartDrawer />
           </SiteChrome>
         </CartProvider>
