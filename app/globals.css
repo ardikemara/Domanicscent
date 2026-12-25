@@ -162,7 +162,7 @@ footer{background:var(--charcoal);color:var(--beige)}
 .foot ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:.88rem}
 .foot ul a{opacity:.78;transition:opacity .2s}
 .foot ul a:hover{opacity:1;color:var(--off-white)}
-.foot__bar{border-top:1px solid rgba(216,199,176,.18);padding:20px 0;display:flex;
+.foot__bar{border-top:1px solid rgba(216,199,176,.18);padding-block:20px;display:flex;
   justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.74rem;opacity:.6;letter-spacing:.04em}
 .pays{display:flex;gap:8px;flex-wrap:wrap}
 .pays span{border:1px solid rgba(216,199,176,.3);border-radius:4px;padding:3px 8px;font-size:.66rem;letter-spacing:.08em}
@@ -399,7 +399,7 @@ footer{background:var(--charcoal);color:var(--beige)}
 .checkout__err{color:#a85a3c;font-size:.85rem;margin-top:12px}
 
 /* thank you */
-.thanks{padding:64px 0 100px;max-width:680px;text-align:center;margin:0 auto}
+.thanks{padding-block:64px 100px;max-width:736px;text-align:center;margin:0 auto}
 .thanks h1{font-family:var(--disp);font-weight:400;font-size:clamp(1.8rem,3.6vw,2.6rem);color:var(--umber);margin:12px 0 16px}
 .thanks__lead{color:var(--charcoal);opacity:.85;margin-bottom:26px;line-height:1.7}
 .thanks__card{background:var(--cream);border-radius:10px;padding:24px;text-align:left;margin-bottom:26px}
