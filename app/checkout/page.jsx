@@ -25,7 +25,7 @@ export default function CheckoutPage() {
   const [destQuery, setDestQuery] = useState("");
   const [destOptions, setDestOptions] = useState([]);
   const [dest, setDest] = useState(null); // { id, label }
-  const [ship, setShip] = useState({ cost: null, etd: null, loading: false });
+  const [ship, setShip] = useState({ cost: null, etd: null, firstOrder: false, loading: false });
   const debounceRef = useRef(null);
 
   useEffect(() => {
@@ -41,28 +41,35 @@ export default function CheckoutPage() {
     return () => clearTimeout(debounceRef.current);
   }, [destQuery, dest]);
 
+  // Email + HP ikut dikirim: server yang nentuin ini order pertama atau bukan.
+  // Ditunda sebentar biar nggak manggil server tiap ketikan.
   useEffect(() => {
     let alive = true;
     async function run() {
       if (items.length === 0) return;
       if (subtotal >= FREE_SHIP_MIN) {
-        setShip({ cost: 0, etd: null, loading: false });
+        setShip({ cost: 0, etd: null, firstOrder: false, loading: false });
         return;
       }
       if (!dest) {
-        setShip({ cost: null, etd: null, loading: false });
+        setShip({ cost: null, etd: null, firstOrder: false, loading: false });
         return;
       }
       setShip((s) => ({ ...s, loading: true }));
-      const q = await quoteShipping(dest.id, items.map((it) => ({ slug: it.slug, qty: it.qty })));
+      const q = await quoteShipping(
+        dest.id,
+        items.map((it) => ({ slug: it.slug, qty: it.qty })),
+        { email: form.email, phone: form.phone }
+      );
       if (!alive) return;
-      setShip({ cost: q.cost, etd: q.etd, loading: false });
+      setShip({ cost: q.cost, etd: q.etd, firstOrder: q.firstOrder, loading: false });
     }
-    run();
+    const timer = setTimeout(run, 400);
     return () => {
       alive = false;
+      clearTimeout(timer);
     };
-  }, [dest, subtotal, items]);
+  }, [dest, subtotal, items, form.email, form.phone]);
 
   // begin_checkout sekali per mount (refresh halaman = fire lagi, itu normal).
   const trackedRef = useRef(false);
@@ -107,10 +114,13 @@ export default function CheckoutPage() {
       customer: form,
       promoCode: promoState.valid ? promo : "",
       destination: dest,
+      shownTotal: total,
     });
     if (!res.ok) {
       setSubmitting(false);
       setError(res.error || "Gagal membuat order.");
+      if (res.ship) setShip({ ...res.ship, loading: false });
+      if (res.promo) setPromoState(res.promo);
       return;
     }
 
@@ -234,7 +244,7 @@ export default function CheckoutPage() {
             <div>
               <span>Ongkir{ship.etd ? ` (JNE, est. ${ship.etd} hari)` : " (JNE)"}</span>
               <span>
-                {subtotal >= FREE_SHIP_MIN || promoFreeship
+                {subtotal >= FREE_SHIP_MIN || promoFreeship || (ship.firstOrder && !ship.loading)
                   ? "Gratis"
                   : ship.loading
                   ? "Menghitung..."
@@ -245,6 +255,10 @@ export default function CheckoutPage() {
             </div>
             <div className="grand"><span>Total</span><span>{rupiah(total)}</span></div>
           </div>
+
+          {subtotal < FREE_SHIP_MIN && !promoFreeship && !ship.firstOrder && (!form.email || !form.phone) && (
+            <p className="field__hint">Order pertama? Ongkirnya gratis. Isi email dan nomor HP dulu, nanti kehitung otomatis.</p>
+          )}
 
           {error && <p className="checkout__err">{error}</p>}
 

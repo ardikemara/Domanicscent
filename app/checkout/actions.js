@@ -21,15 +21,51 @@ function weightFor(totalQty) {
   return Math.max(1, totalQty) * GRAMS_PER_BOTTLE;
 }
 
-// Hitung ongkir server-side. Gratis di atas FREE_SHIP_MIN, sisanya real-time JNE
-// (origin gudang Bekasi) dengan fallback flat kalau API bermasalah.
-async function shippingQuoteFor(subtotal, totalQty, destinationId) {
-  if (subtotal >= FREE_SHIP_MIN) return { cost: 0, service: null, etd: null, free: true };
-  if (destinationId) {
-    const q = await quoteJne(destinationId, weightFor(totalQty));
-    if (q) return { cost: q.cost, service: q.service, etd: q.etd, free: false };
+// Samain format nomor HP: 0812.., 62812.., +62 812-.. semuanya jadi 812...
+function phoneKeyFor(phone) {
+  return String(phone || "").replace(/[^0-9]/g, "").replace(/^(62|0)+/, "");
+}
+
+// Order pertama = email DAN nomor HP sama-sama belum pernah ada di order lunas.
+// Kalau datanya belum lengkap atau DB gagal: false (ongkir normal).
+// ponytail: dua order belum dibayar bisa sama-sama gratis; kalau disalahgunakan,
+// cek ulang waktu bikin pembayaran di startKomercePayment.
+async function isFirstOrder(contact) {
+  const email = String(contact?.email || "").trim().toLowerCase();
+  const phone = phoneKeyFor(contact?.phone);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || phone.length < 8) return false;
+  try {
+    const sql = getSql();
+    const rows = await sql`
+      select 1 from domanic.orders o
+      left join domanic.customers c on c.id = o.customer_id
+      where o.payment_status = 'paid'
+        and (lower(trim(c.email)) = ${email}
+          or regexp_replace(regexp_replace(o.phone, '[^0-9]', '', 'g'), '^(62|0)+', '') = ${phone}
+          or regexp_replace(regexp_replace(c.phone, '[^0-9]', '', 'g'), '^(62|0)+', '') = ${phone})
+      limit 1`;
+    return rows.length === 0;
+  } catch {
+    return false;
   }
-  return { cost: SHIPPING_FALLBACK, service: null, etd: null, free: false };
+}
+
+// Hitung ongkir server-side. Gratis di atas FREE_SHIP_MIN atau untuk order
+// pertama, sisanya real-time JNE (origin gudang Bekasi) dengan fallback flat
+// kalau API bermasalah. Order pertama tetap bawa layanan + estimasi JNE.
+async function shippingQuoteFor(subtotal, totalQty, destinationId, contact) {
+  if (subtotal >= FREE_SHIP_MIN) return { cost: 0, service: null, etd: null, free: true, firstOrder: false };
+  const [q, firstOrder] = await Promise.all([
+    destinationId ? quoteJne(destinationId, weightFor(totalQty)).catch(() => null) : null,
+    isFirstOrder(contact),
+  ]);
+  return {
+    cost: firstOrder ? 0 : q ? q.cost : SHIPPING_FALLBACK,
+    service: q ? q.service : null,
+    etd: q ? q.etd : null,
+    free: firstOrder,
+    firstOrder,
+  };
 }
 
 // Autocomplete tujuan pengiriman (dipakai checkout page).
@@ -42,7 +78,7 @@ export async function findDestinations(query) {
 }
 
 // Quote ongkir untuk ditampilkan di ringkasan checkout (sebelum order dibuat).
-export async function quoteShipping(destinationId, items) {
+export async function quoteShipping(destinationId, items, contact) {
   try {
     const list = Array.isArray(items) ? items : [];
     let subtotal = 0;
@@ -54,10 +90,10 @@ export async function quoteShipping(destinationId, items) {
       subtotal += p.price * n;
       qty += n;
     }
-    const s = await shippingQuoteFor(subtotal, qty, destinationId);
+    const s = await shippingQuoteFor(subtotal, qty, destinationId, contact);
     return { ok: true, ...s };
   } catch {
-    return { ok: true, cost: SHIPPING_FALLBACK, service: null, etd: null, free: false };
+    return { ok: true, cost: SHIPPING_FALLBACK, service: null, etd: null, free: false, firstOrder: false };
   }
 }
 
@@ -142,9 +178,21 @@ export async function createOrder(payload) {
     const promoApplied = promo.valid ? promo.code : null;
     const destinationId = payload?.destination?.id ? parseInt(payload.destination.id, 10) : null;
     const destinationLabel = (payload?.destination?.label || "").slice(0, 200) || null;
-    const ship = await shippingQuoteFor(subtotal, totalQty, destinationId);
+    const ship = await shippingQuoteFor(subtotal, totalQty, destinationId, c);
     const shipping = (promo.valid && promo.freeship) ? 0 : ship.cost;
     const total = subtotal - discount + shipping;
+
+    // Jangan pernah nagih lebih dari yang dilihat pembeli. Kalau hitungan server
+    // lebih tinggi, balikin angka barunya dulu biar dicek sebelum bayar.
+    const shown = Number(payload?.shownTotal);
+    if (Number.isFinite(shown) && total > shown) {
+      return {
+        ok: false,
+        error: "Totalnya berubah. Cek lagi ringkasan order kamu, lalu klik bayar sekali lagi.",
+        ship: { cost: ship.cost, etd: ship.etd, firstOrder: ship.firstOrder },
+        promo: { discount, message: promo.message, valid: promo.valid, freeship: promo.freeship },
+      };
+    }
 
     const sql = getSql();
     let orderNumber = null;

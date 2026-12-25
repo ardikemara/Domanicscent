@@ -205,7 +205,7 @@ export default function PersonaDetailPage({ params }) {
         </div>
         <div className="pz-assure">
           <span>Extrait De Parfum</span>
-          <span>Gratis ongkir di atas Rp 500.000</span>
+          <span>Gratis ongkir order pertama</span>
           <span>Garansi 30 hari</span>
         </div>
       </section>
