@@ -148,6 +148,11 @@ export default function Article() {
           <Link href="/journal/parfum-untuk-the-graceful-muse">The Graceful Muse</Link>: anggun,
           berkesan tanpa berisik.
         </p>
+        <p>
+          Kalau mau floral yang lebih segar,{" "}
+          <Link href="/products/lily-wood">Lily Wood</Link> memadukan turkish rose dan peony dengan
+          dasar kayu.
+        </p>
       </section>
 
       <section className="infopage__item">
