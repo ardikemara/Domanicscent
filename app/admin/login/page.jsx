@@ -28,7 +28,7 @@ export default function AdminLogin({ searchParams }) {
         {searchParams?.sent === "1" ? (
           <p role="status">Kalau email pemulihan sudah diisi, link password baru sudah dikirim ke sana. Berlaku 30 menit.</p>
         ) : (
-          <button className="btn btn--ghost" type="submit">Lupa password? Kirim link ke email</button>
+          <button className="btn btn--ghost" type="submit">Lupa password</button>
         )}
       </form>
     </div>
