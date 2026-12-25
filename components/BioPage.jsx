@@ -2,19 +2,15 @@
 
 import Link from "next/link";
 import {
-  BIO_TAGLINE,
   BIO_MOTTO,
   BIO_COVER,
   bioPromo,
   bioCards,
   bioProducts,
-  bioJournalSlugs,
-  bioJournalGroups,
-  bioAffiliate,
+  bioRows,
   withBioUtm,
 } from "@/lib/bioLinks";
 import { products, rupiah } from "@/lib/products";
-import { getArticle } from "@/lib/journal";
 import { trackBioClick } from "@/lib/analytics";
 
 // Halaman Link-in-Bio (dipakai /bio, /instagram, /tiktok lewat prop source).
@@ -28,29 +24,12 @@ export default function BioPage({ source }) {
     .map((b) => ({ ...products.find((p) => p.slug === b.slug), mood: b.image }))
     .filter((p) => p.name);
 
-  const articleRows = (slugs) =>
-    slugs
-      .map((slug) => getArticle(slug))
-      .filter(Boolean)
-      .map((a) => (
-        <Link
-          key={a.slug}
-          className="bio__item"
-          href={utm(`/journal/${a.slug}`)}
-          onClick={click(`journal_${a.slug}`)}
-        >
-          <img src={a.image} alt="" width="72" height="56" loading="lazy" />
-          <span>{a.title}</span>
-        </Link>
-      ));
-
   return (
     <div className="bio">
       <header className="bio__head">
         <img className="bio__cover" src={BIO_COVER} alt="Parfum Domanic di meja kayu, ditemani espresso" />
         <h1 className="bio__logo">DOMANIC</h1>
         <p className="bio__motto">{BIO_MOTTO}</p>
-        <p className="bio__tagline">{BIO_TAGLINE}</p>
       </header>
 
       <div className="bio__body">
@@ -76,7 +55,6 @@ export default function BioPage({ source }) {
           </p>
         )}
 
-        <h2 className="bio__label">Empat persona, satu yang kamu</h2>
         <div className="bio__tiles">
           {items.map((p) => (
             <Link
@@ -95,30 +73,15 @@ export default function BioPage({ source }) {
         </div>
         <p className="bio__price">Extrait de parfum · 50 ml · {rupiah(products[0].price)}</p>
 
-        <h2 className="bio__label">Dari Journal</h2>
-        {articleRows(bioJournalSlugs)}
-        {bioJournalGroups.map((g) => {
-          const rows = articleRows(g.slugs);
-          return (
-            <details key={g.title} className="bio__group">
-              <summary>{g.title} <small>{rows.length} artikel</small></summary>
-              {rows}
-            </details>
-          );
-        })}
-
-        {bioAffiliate.enabled && (
-          <Link className="bio__affiliate" href={utm(bioAffiliate.href)} onClick={click("affiliate")}>
-            <span className="bio__cardtitle">{bioAffiliate.title}</span>
-            <span className="bio__cardsub">{bioAffiliate.sub}</span>
+        {bioRows.map((r) => (
+          <Link key={r.id} className="bio__row" href={utm(r.href)} onClick={click(r.id)}>
+            <span>{r.title}</span>
+            <small>{r.sub}</small>
           </Link>
-        )}
+        ))}
 
         <div className="bio__foot">
           <Link href={utm("/")} onClick={click("home")}>domanicscent.com</Link>
-          <a href="https://wa.me/6285871007891" target="_blank" rel="noopener noreferrer" onClick={click("wa_foot")}>
-            WhatsApp 0858-7100-7891
-          </a>
         </div>
       </div>
     </div>

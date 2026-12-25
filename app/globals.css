@@ -919,15 +919,14 @@ footer{background:var(--charcoal);color:var(--beige)}
 body:has(.bio){background:#1D1815}
 /* header brand bio JANGAN kena rule global header{position:sticky} (bikin
    nempel dan nutupin kartu pas scroll) */
-.bio__head{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:470px;padding:0 24px 26px;
+.bio__head{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:410px;padding:0 24px 24px;
   background:none;backdrop-filter:none;border-bottom:0;text-align:center;overflow:hidden}
-.bio__cover{position:absolute;inset:0 0 auto;width:100%;height:370px;object-fit:cover;object-position:center}
-.bio__head::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,24,21,0) 200px,rgba(29,24,21,.55) 300px,#1D1815 368px)}
-.bio__logo,.bio__motto,.bio__tagline{position:relative;z-index:1}
+.bio__cover{position:absolute;inset:0 0 auto;width:100%;height:340px;object-fit:cover;object-position:center}
+.bio__head::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,24,21,0) 190px,rgba(29,24,21,.55) 275px,#1D1815 338px)}
+.bio__logo,.bio__motto{position:relative;z-index:1}
 .bio__logo{font-family:var(--disp);font-weight:400;font-size:1.7rem;letter-spacing:.42em;margin-right:-.42em;color:var(--off-white)}
 .bio__motto{font-family:var(--serif);font-style:italic;font-size:1.35rem;margin-top:6px;color:var(--beige)}
-.bio__tagline{font-size:.82rem;margin-top:8px;color:var(--soft)}
-.bio__body{padding:0 24px 48px}
+.bio__body{padding:0 24px 32px}
 .bio__card{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:16px;margin-bottom:12px;
   border:1px solid var(--line);color:var(--off-white);transition:border-color .2s,transform .15s}
 .bio__card:hover{border-color:var(--beige)}
@@ -936,27 +935,17 @@ body:has(.bio){background:#1D1815}
 .bio__card--primary{background:var(--cream);border-color:var(--cream);color:var(--charcoal)}
 .bio__cardtitle{font-family:var(--disp);font-size:1rem;letter-spacing:.01em}
 .bio__cardsub{font-size:.8rem;opacity:.75}
-.bio__promo{text-align:center;font-size:.78rem;color:var(--soft);margin-top:18px}
+.bio__promo{text-align:center;font-size:.78rem;color:var(--soft);margin:16px 0 26px}
 .bio__promo b{color:var(--gold);font-weight:500;letter-spacing:.08em}
-.bio__label{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.5rem;text-align:center;color:var(--off-white);margin:48px 0 18px}
 .bio__tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.bio__tile{position:relative;display:flex;align-items:flex-end;aspect-ratio:4/5;padding:14px;overflow:hidden;color:var(--off-white)}
+.bio__tile{position:relative;display:flex;align-items:flex-end;aspect-ratio:1;padding:12px;overflow:hidden;color:var(--off-white)}
 .bio__tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .bio__tile:hover img{transform:scale(1.04)}
 .bio__tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,24,21,0) 35%,rgba(29,24,21,.78) 72%,rgba(29,24,21,.94) 100%)}
 .bio__tile span{position:relative;z-index:1}
 .bio__tile b{display:block;font-family:var(--disp);font-weight:400;font-size:1.08rem}
 .bio__tile small{display:block;font-size:.76rem;line-height:1.35;color:var(--beige);margin-top:2px}
-.bio__price{text-align:center;font-size:.78rem;letter-spacing:.04em;color:var(--soft);margin-top:16px}
-.bio__item{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.9rem;line-height:1.45;color:var(--cream)}
-.bio__item:hover{color:#fff}
-.bio__item img{width:76px;height:56px;object-fit:cover;flex:none}
-.bio__group{border-bottom:1px solid var(--line)}
-.bio__group summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;padding:17px 0;font-family:var(--disp);font-size:.96rem;color:var(--off-white)}
-.bio__group summary::-webkit-details-marker{display:none}
-.bio__group summary small{font-family:var(--body);font-size:.76rem;color:var(--soft)}
-.bio__group summary::after{content:"";width:7px;height:7px;margin:0 4px 4px auto;border:solid var(--soft);border-width:0 1px 1px 0;transform:rotate(45deg)}
-.bio__group[open] summary::after{margin-bottom:-4px;transform:rotate(225deg)}
-.bio__group .bio__item:last-child{border-bottom:0}
-.bio__affiliate{display:flex;flex-direction:column;gap:4px;text-align:center;padding:18px 20px;margin-top:44px;border:1px solid var(--line)}
-.bio__foot{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:32px;font-size:.82rem;color:var(--soft)}
+.bio__price{text-align:center;font-size:.78rem;letter-spacing:.04em;color:var(--soft);margin:14px 0 18px}
+.bio__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid var(--line);color:var(--off-white);font-family:var(--disp);font-size:.96rem}
+.bio__row small{font-family:var(--body);font-size:.76rem;color:var(--soft);text-align:right}
+.bio__foot{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:20px;border-top:1px solid var(--line);font-size:.82rem;color:var(--soft)}
