@@ -294,6 +294,7 @@ export async function startKomercePayment(orderNumber, channelCode, paymentType)
 
     return { ok: true, paymentUrl: pay.paymentUrl };
   } catch (e) {
+    console.error("[komerce] gagal bikin pembayaran", clean, type, e?.message);
     return { ok: false, error: "Gagal menyiapkan pembayaran, coba lagi." };
   }
 }
