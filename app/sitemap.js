@@ -13,6 +13,9 @@ export default function sitemap() {
     { url: `${BASE}/persona`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/faq`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE}/shipping`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${BASE}/garansi`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/privasi`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${BASE}/syarat-ketentuan`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     { url: `${BASE}/journal`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     { url: `${BASE}/journal/kamus-istilah-parfum`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
   ];

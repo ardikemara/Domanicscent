@@ -21,9 +21,12 @@ export default function Footer() {
           <h5>Help</h5>
           <ul>
             <li><Link href="/shipping">Shipping &amp; returns</Link></li>
+            <li><Link href="/garansi">Garansi 30 hari</Link></li>
             <li><Link href="/#">Lacak order</Link></li>
             <li><a href="https://wa.me/6285871007891" target="_blank" rel="noopener noreferrer">WhatsApp 0858-7100-7891</a></li>
             <li><Link href="/faq">FAQ</Link></li>
+            <li><Link href="/privasi">Kebijakan privasi</Link></li>
+            <li><Link href="/syarat-ketentuan">Syarat &amp; ketentuan</Link></li>
           </ul>
         </div>
         <div>
