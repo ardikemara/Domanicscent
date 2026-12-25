@@ -244,10 +244,8 @@ export default function CheckoutPage() {
             <div>
               <span>Ongkir{ship.etd ? ` (JNE, est. ${ship.etd} hari)` : " (JNE)"}</span>
               <span>
-                {subtotal >= FREE_SHIP_MIN || promoFreeship
+                {subtotal >= FREE_SHIP_MIN || promoFreeship || (ship.firstOrder && !ship.loading)
                   ? "Gratis"
-                  : ship.firstOrder && !ship.loading
-                  ? "Gratis (order pertama)"
                   : ship.loading
                   ? "Menghitung..."
                   : shipping == null
