@@ -50,8 +50,9 @@ export default function ShippingPage() {
       <section className="infopage__item">
         <h2>Returns dan garansi</h2>
         <p>
-          Domanic punya garansi 30 hari. Kalau paketmu sampai dalam kondisi rusak atau ada kendala lain,
-          hubungi tim kami lewat WhatsApp yang sama dengan konfirmasi order-mu. Kami bantu sampai beres.
+          Domanic punya garansi 30 hari buat paket yang rusak atau produk yang bermasalah. Kami kirim botol
+          pengganti dan ongkirnya kami yang tanggung. Cara klaimnya ada di{" "}
+          <Link href="/garansi">halaman garansi</Link>.
         </p>
       </section>
 

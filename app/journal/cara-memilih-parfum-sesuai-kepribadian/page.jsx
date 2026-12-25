@@ -47,7 +47,7 @@ const articleFaqs = [
   },
   {
     q: "Gimana kalau aku masih ragu wanginya cocok atau nggak?",
-    a: "Coba di kulit dulu, semprot di pergelangan tangan, lalu tunggu 15 sampai 20 menit sampai dry down. Parfum berubah karakter setelah menyatu dengan kulit. Semua extrait Domanic juga punya garansi 30 hari kalau ternyata nggak cocok.",
+    a: "Coba di kulit dulu, semprot di pergelangan tangan, lalu tunggu 15 sampai 20 menit sampai dry down. Parfum berubah karakter setelah menyatu dengan kulit. Garansi 30 hari Domanic cuma buat paket rusak atau produk bermasalah, jadi pastikan arah wanginya dulu sebelum order.",
   },
 ];
 

@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     q: "Kalau ada kendala sama order aku gimana?",
-    a: "Domanic punya garansi 30 hari. Setelah order masuk, tim kami akan menghubungi via WhatsApp, dan lewat jalur yang sama kamu bisa sampaikan kendala apapun. Kami bantu sampai beres.",
+    a: "Domanic punya garansi 30 hari buat paket yang rusak atau produk yang bermasalah. Kirim nomor order dan foto atau video kondisinya lewat WhatsApp, nanti kami kirim botol pengganti dan ongkirnya kami yang tanggung. Garansi ini nggak berlaku kalau wanginya kurang cocok.",
   },
 ];
 
@@ -85,7 +85,7 @@ export default function FaqPage() {
 
       <div className="infopage__foot">
         <p>
-          Masih ada pertanyaan lain? Lihat <Link href="/shipping">info shipping dan returns</Link>, atau
+          Masih ada pertanyaan lain? Lihat <Link href="/shipping">info shipping</Link>, <Link href="/garansi">garansi</Link>, atau
           mulai dari <Link href="/#collection">collection kami</Link>.
         </p>
       </div>
