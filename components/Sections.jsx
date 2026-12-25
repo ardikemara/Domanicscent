@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { products } from "@/lib/products";
-import { articles } from "@/lib/journal";
+import { publishedArticles } from "@/lib/schedule";
 import ProductCard from "@/components/ProductCard";
 import NewsletterForm from "@/components/NewsletterForm";
 import TrackViewItemList from "@/components/analytics/TrackViewItemList";
@@ -116,7 +116,7 @@ export function JournalTeaser() {
           <div className="rule" />
         </div>
         <div className="journalhome__grid">
-          {articles.slice(0, 3).map((a) => (
+          {publishedArticles().slice(0, 3).map((a) => (
             <Link key={a.slug} href={`/journal/${a.slug}`} className="journal__card">
               <div className="journal__thumb"><img src={a.image} alt={a.title} loading="lazy" /></div>
               <p className="eyebrow">{a.eyebrow}</p>

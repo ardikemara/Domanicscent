@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { articles } from "@/lib/journal";
+import { publishedArticles } from "@/lib/schedule";
 
 export const metadata = {
   title: "Journal · Cerita di Balik Extrait de Parfum · DOMANIC",
@@ -29,7 +29,7 @@ function toRows(items, pattern = [2, 3]) {
 }
 
 export default function JournalPage() {
-  const rows = toRows(articles);
+  const rows = toRows(publishedArticles());
   return (
     <div className="wrap infopage journal">
       <p className="eyebrow">Journal</p>

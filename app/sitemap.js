@@ -1,7 +1,9 @@
 import { products } from "@/lib/products";
-import { articles } from "@/lib/journal";
+import { publishedArticles } from "@/lib/schedule";
 
 const BASE = "https://www.domanicscent.com";
+
+export const revalidate = 3600;
 
 export default function sitemap() {
   const now = new Date();
@@ -29,7 +31,7 @@ export default function sitemap() {
     priority: 0.7,
   }));
 
-  const articlePages = articles.map((a) => ({
+  const articlePages = publishedArticles().map((a) => ({
     url: `${BASE}/journal/${a.slug}`,
     lastModified: new Date(a.date),
     changeFrequency: "monthly",
