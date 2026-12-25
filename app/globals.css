@@ -142,6 +142,17 @@ header{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.8);
 .news__form button{font-family:var(--disp);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
   background:var(--umber);color:var(--off-white);padding:13px 22px;border-radius:999px}
 
+/* ---------- Tombol WhatsApp mengambang (di bawah header, menu, dan drawer) ---------- */
+.wafab{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;justify-content:center;gap:10px;
+  height:52px;padding:0 22px 0 18px;border-radius:26px;background:var(--umber);color:var(--off-white);
+  font:500 14px var(--body);box-shadow:0 8px 24px rgba(42,36,32,.28);transition:background .2s}
+.wafab:hover{background:var(--charcoal)}
+footer:has(+ .wafab){padding-bottom:72px} /* baris bawah footer nggak ketutup tombol */
+@media(max-width:560px){
+  .wafab{width:52px;padding:0;right:16px;bottom:16px}
+  .wafab span{display:none}
+}
+
 /* footer */
 footer{background:var(--charcoal);color:var(--beige)}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding-block:70px 40px}
@@ -944,14 +955,3 @@ footer{background:var(--charcoal);color:var(--beige)}
 .bio__affiliate{display:block;text-align:center;padding:16px 20px;margin-top:14px;border:1px dashed var(--umber);background:var(--cream);text-decoration:none}
 .bio__foot{text-align:center;margin-top:20px}
 .bio__foot a{font-size:.8rem;letter-spacing:.08em;color:var(--taupe);text-decoration:none}
-
-/* ---------- Tombol WhatsApp mengambang (di bawah header, menu, dan drawer) ---------- */
-.wafab{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;justify-content:center;gap:10px;
-  height:52px;padding:0 22px 0 18px;border-radius:26px;background:var(--umber);color:var(--off-white);
-  font:500 14px var(--body);box-shadow:0 8px 24px rgba(42,36,32,.28);transition:background .2s}
-.wafab:hover{background:var(--charcoal)}
-footer:has(+ .wafab){padding-bottom:72px} /* baris bawah footer nggak ketutup tombol */
-@media(max-width:560px){
-  .wafab{width:52px;padding:0;right:16px;bottom:16px}
-  .wafab span{display:none}
-}
