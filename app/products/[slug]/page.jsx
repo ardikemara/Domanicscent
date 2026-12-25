@@ -5,6 +5,7 @@ import AddToCart from "@/components/AddToCart";
 import TrackViewItem from "@/components/analytics/TrackViewItem";
 import ScentNotes from "@/components/ScentNotes";
 import ScentStory from "@/components/ScentStory";
+import { getArticle } from "@/lib/journal";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -24,7 +25,7 @@ export function generateMetadata({ params }) {
       url: `/products/${p.slug}`,
       title,
       description,
-      images: [{ url: p.image.replace(/\.webp$/, ".jpg"), width: 960, height: 1200, alt: `Domanic ${p.name}, ${p.concentration}` }],
+      images: [{ url: `/images/og/${p.slug}.jpg`, width: 1200, height: 630, alt: `Domanic ${p.name}, ${p.concentration}` }],
     },
     twitter: { card: "summary_large_image" },
   };
@@ -50,6 +51,13 @@ function productJsonLd(p) {
     },
   };
 }
+
+const productFaqs = (p) => [
+  [`${p.name} aromanya seperti apa?`, `Dibuka ${p.notes.top.join(", ")}, tengahnya ${p.notes.mid.join(", ")}, dasarnya ${p.notes.base.join(", ")}.`],
+  [`Kapan ${p.name} cocok dipakai?`, `${p.bestWorn}.`],
+  [`Berapa harga dan ukuran ${p.name}?`, `${rupiah(p.price)} untuk ${p.size}, ${p.concentration}.`],
+  ["Garansinya mencakup apa?", "Garansi 30 hari untuk paket rusak atau produk bermasalah, bukan soal selera wangi."],
+];
 
 function breadcrumbJsonLd(p) {
   return {
@@ -139,6 +147,24 @@ export default function ProductPage({ params }) {
         <h3>The story</h3>
         <p>{p.story}</p>
       </div>
+
+      <section className="pdp__story article__faq">
+        <h3>Pertanyaan yang sering muncul</h3>
+        {productFaqs(p).map(([q, jawab]) => (
+          <div key={q} className="article__faqitem">
+            <h3>{q}</h3>
+            <p>{jawab}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="pdp__story article__faq">
+        <h3>Baca juga</h3>
+        {p.read.map((slug) => (
+          <p key={slug}><Link href={`/journal/${slug}`}>{getArticle(slug).title}</Link></p>
+        ))}
+        <p><Link href="/garansi">Garansi 30 hari</Link> · <Link href="/shipping">Info pengiriman</Link></p>
+      </section>
     </div>
   );
 }

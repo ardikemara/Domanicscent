@@ -966,3 +966,4 @@ body:has(.bio){background:#1D1815}
 .bio__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid var(--line);color:var(--off-white);font-family:var(--disp);font-size:.96rem}
 .bio__row small{font-family:var(--body);font-size:.76rem;color:var(--soft);text-align:right}
 .bio__foot{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:20px;border-top:1px solid var(--line);font-size:.82rem;color:var(--soft)}
+.pdp__story a{text-decoration:underline;text-underline-offset:3px}
