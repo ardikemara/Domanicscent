@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RichText from "@/components/RichText";
 import ArticleShell, { articleMetadata } from "@/components/ArticleShell";
 import { getArticle } from "@/lib/journal";
 
@@ -54,6 +55,12 @@ export default function Article() {
         <h2>Kantor dan meeting</h2>
         <p>
           Di ruang tertutup, orang tidak bisa menghindari wangimu. Mulai dari <Link href="/journal/parfum-untuk-kantor-ber-ac">parfum untuk kantor ber-AC</Link>, lalu lihat <Link href="/journal/parfum-untuk-meeting-dan-presentasi">parfum untuk meeting dan presentasi</Link>.
+        </p>
+      </section>
+      <section className="infopage__item">
+        <h2>Panduan per suasana</h2>
+        <p>
+          <RichText text="Pilih situasimu: [meeting](/journal/rekomendasi-parfum-untuk-meeting), [presentasi](/journal/rekomendasi-parfum-untuk-presentasi), [date](/journal/rekomendasi-parfum-untuk-date), [dinner](/journal/rekomendasi-parfum-untuk-dinner), [party](/journal/rekomendasi-parfum-untuk-party), [weekend](/journal/rekomendasi-parfum-untuk-weekend), dan [outdoor](/journal/rekomendasi-parfum-untuk-outdoor)." />
         </p>
       </section>
       <section className="infopage__item">
