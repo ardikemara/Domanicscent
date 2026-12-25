@@ -148,6 +148,23 @@ export default function Article() {
         </p>
       </section>
 
+      <section className="infopage__item">
+        <h2>Contoh parfum gourmand klasik dunia</h2>
+        <p>Buat patokan, ini contoh yang banyak dikenal:</p>
+        <table className="article__table">
+          <thead>
+            <tr><th>Parfum</th><th>Ciri</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>YSL Black Opium</td><td>Kopi dan vanilla</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Merek di atas milik pemiliknya masing-masing dan tidak berafiliasi dengan Domanic. Notes
+          merujuk listing publik dan bisa berbeda antar versi.
+        </p>
+      </section>
+
       <ArticleProductCta />
 
       <section className="infopage__item article__faq">

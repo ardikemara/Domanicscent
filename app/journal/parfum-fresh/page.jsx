@@ -163,6 +163,24 @@ export default function Article() {
         </p>
       </section>
 
+      <section className="infopage__item">
+        <h2>Contoh parfum fresh klasik dunia</h2>
+        <p>Buat patokan, ini contoh yang banyak dikenal:</p>
+        <table className="article__table">
+          <thead>
+            <tr><th>Parfum</th><th>Ciri</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Acqua di Giò pour Homme (Armani)</td><td>Marine dan bergamot</td></tr>
+            <tr><td>Jo Malone English Pear &amp; Freesia</td><td>Pear dan freesia yang ringan</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Merek di atas milik pemiliknya masing-masing dan tidak berafiliasi dengan Domanic. Notes
+          merujuk listing publik dan bisa berbeda antar versi.
+        </p>
+      </section>
+
       <ArticleProductCta />
 
       <section className="infopage__item article__faq">
