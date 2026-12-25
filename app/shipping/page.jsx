@@ -25,8 +25,8 @@ export default function ShippingPage() {
       <section className="infopage__item">
         <h2>Ongkos kirim</h2>
         <p>
-          Gratis ongkir untuk order di atas Rp 500.000. Di bawah itu, ongkir dihitung real-time pakai tarif JNE dari gudang kami di Bekasi ke seluruh
-          Indonesia. Untuk order pertama, pakai kode <b>DOMANIC10</b> buat 10% off.
+          Gratis ongkir untuk order pertama, dan untuk semua order di atas Rp 500.000. Selain itu, ongkir dihitung real-time pakai tarif JNE dari gudang kami di Bekasi ke seluruh
+          Indonesia. Order pertama juga bisa pakai kode <b>DOMANIC10</b> buat 10% off, digabung sama gratis ongkirnya.
         </p>
       </section>
 

@@ -99,7 +99,7 @@ export default function ProductPage({ params }) {
             <AddToCart product={p} className="btn btn--solid" label="Add to bag" />
             <Link className="btn btn--ghost" href="/persona">Cari persona-mu</Link>
           </div>
-          <p className="pdp__note">Gratis ongkir di atas Rp 500.000 · Garansi 30 hari</p>
+          <p className="pdp__note">Gratis ongkir order pertama · Garansi 30 hari</p>
 
           <div className="pdp__detailrow">
             <div className="pdp__detail">

@@ -40,7 +40,7 @@ const faqs = [
   },
   {
     q: "Ongkirnya berapa?",
-    a: "Gratis ongkir untuk order di atas Rp 500.000. Di bawah itu, ongkir dihitung otomatis pakai tarif JNE dari gudang kami di Bekasi, jadi kamu bayar sesuai tujuanmu. Order pertama? Pakai kode DOMANIC10 buat 10% off.",
+    a: "Gratis ongkir untuk order pertama, dan untuk semua order di atas Rp 500.000. Selain itu, ongkir dihitung otomatis pakai tarif JNE dari gudang kami di Bekasi, jadi kamu bayar sesuai tujuanmu. Order pertama juga bisa pakai kode DOMANIC10 buat 10% off, digabung sama gratis ongkirnya.",
   },
   {
     q: "Kalau ada kendala sama order aku gimana?",
