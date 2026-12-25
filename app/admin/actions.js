@@ -4,13 +4,13 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { getSql } from "@/lib/db";
 import { products } from "@/lib/products";
-import { checkPassword, createSessionCookie, clearSessionCookie, isAdmin } from "@/lib/adminAuth";
+import { createSessionCookie, clearSessionCookie, isAdmin } from "@/lib/adminAuth";
+import { verifyLogin, passwordProblem, saveAccount, startReset, accountForReset } from "@/lib/adminAccount";
 import { calculateTariff, pickJne, storeOrder, requestPickup, printLabel, getDetail, mapKomshipStatus } from "@/lib/komship";
-import { sendEmail, affiliateApprovedEmail, payoutPaidEmail } from "@/lib/email";
+import { sendEmail, siteUrl, affiliateApprovedEmail, payoutPaidEmail, adminResetEmail } from "@/lib/email";
 
 export async function loginAdmin(formData) {
-  const pw = formData.get("password");
-  if (!checkPassword(pw)) {
+  if (!(await verifyLogin(formData.get("username"), formData.get("password")))) {
     redirect("/admin/login?e=1");
   }
   createSessionCookie();
@@ -24,6 +24,50 @@ export async function logoutAdmin() {
 
 function guard() {
   if (!isAdmin()) redirect("/admin/login");
+}
+
+// Ganti password + email pemulihan dari /admin/akun.
+// ponytail: sesi lama di perangkat lain tetap hidup sampai habis (maks 7 hari).
+export async function changeAdminPassword(formData) {
+  guard();
+  const password = String(formData.get("password") || "");
+  const email = String(formData.get("email") || "").trim().toLowerCase();
+  if (!(await verifyLogin(formData.get("username"), formData.get("current")))) redirect("/admin/akun?e=lama");
+  const problem = passwordProblem(password, String(formData.get("again") || ""));
+  if (problem) redirect(`/admin/akun?e=${problem}`);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) redirect("/admin/akun?e=email");
+  let saved = true;
+  try {
+    await saveAccount(password, email);
+  } catch {
+    saved = false;
+  }
+  redirect(saved ? "/admin/akun?ok=1" : "/admin/akun?e=simpan");
+}
+
+// Lupa password: kirim link ke email pemulihan. Jawabannya selalu sama, biar
+// orang luar nggak tahu email-nya sudah diisi atau belum.
+export async function requestAdminReset() {
+  try {
+    const r = await startReset();
+    if (r) {
+      const { subject, html } = adminResetEmail(`${siteUrl()}/admin/reset?token=${r.token}`);
+      await sendEmail({ to: r.email, subject, html });
+    }
+  } catch {}
+  redirect("/admin/login?sent=1");
+}
+
+export async function resetAdminPassword(formData) {
+  const token = String(formData.get("token") || "");
+  const acc = await accountForReset(token);
+  if (!acc) redirect("/admin/reset");
+  const password = String(formData.get("password") || "");
+  const problem = passwordProblem(password, String(formData.get("again") || ""));
+  if (problem) redirect(`/admin/reset?token=${encodeURIComponent(token)}&e=${problem}`);
+  await saveAccount(password, acc.email);
+  createSessionCookie();
+  redirect("/admin/orders");
 }
 
 // Tandai dikirim + simpan nomor resi JNE.

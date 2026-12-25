@@ -16,14 +16,15 @@ const NAV = [
   { href: "/admin/lead", label: "Data Lead", match: "/admin/lead", ready: true },
   { href: "/admin/affiliate", label: "Data Affiliate", match: "/admin/affiliate", ready: true },
   { href: "/admin/cashout", label: "Komisi & Cashout", match: "/admin/cashout", ready: true },
+  { href: "/admin/akun", label: "Akun", match: "/admin/akun", ready: true },
 ];
 
 export default function AdminShell({ children }) {
   const pathname = usePathname() || "";
   const [open, setOpen] = useState(false);
 
-  // Halaman login tampil polos, tanpa sidebar.
-  if (pathname === "/admin/login") return children;
+  // Halaman login + reset password tampil polos, tanpa sidebar.
+  if (pathname === "/admin/login" || pathname === "/admin/reset") return children;
 
   return (
     <div className="admshell">
