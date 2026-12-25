@@ -7,10 +7,12 @@ import {
   bioPromo,
   bioCards,
   bioProducts,
+  bioJournalSlugs,
   bioRows,
   withBioUtm,
 } from "@/lib/bioLinks";
 import { products, rupiah } from "@/lib/products";
+import { getArticle } from "@/lib/journal";
 import { trackBioClick } from "@/lib/analytics";
 
 // Halaman Link-in-Bio (dipakai /bio, /instagram, /tiktok lewat prop source).
@@ -73,6 +75,17 @@ export default function BioPage({ source }) {
         </div>
         <p className="bio__price">Extrait de parfum · 50 ml · {rupiah(products[0].price)}</p>
 
+        {bioJournalSlugs.map((slug) => getArticle(slug)).filter(Boolean).map((a) => (
+          <Link
+            key={a.slug}
+            className="bio__item"
+            href={utm(`/journal/${a.slug}`)}
+            onClick={click(`journal_${a.slug}`)}
+          >
+            <img src={a.image} alt="" width="76" height="56" loading="lazy" />
+            <span>{a.title}</span>
+          </Link>
+        ))}
         {bioRows.map((r) => (
           <Link key={r.id} className="bio__row" href={utm(r.href)} onClick={click(r.id)}>
             <span>{r.title}</span>
