@@ -22,7 +22,7 @@ export default function Footer() {
           <ul>
             <li><Link href="/shipping">Shipping &amp; returns</Link></li>
             <li><Link href="/#">Lacak order</Link></li>
-            <li><Link href="/#">Kontak</Link></li>
+            <li><a href="https://wa.me/6285871007891" target="_blank" rel="noopener noreferrer">WhatsApp 0858-7100-7891</a></li>
             <li><Link href="/faq">FAQ</Link></li>
           </ul>
         </div>
