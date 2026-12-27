@@ -55,6 +55,9 @@ export function CartProvider({ children }) {
 
   const clear = useCallback(() => setItems([]), []);
 
+  // Ganti seluruh isi keranjang (dipakai link checkout, lihat lib/checkoutLink.js).
+  const replaceItems = useCallback((next) => setItems(next), []);
+
   const count = items.reduce((s, x) => s + x.qty, 0);
   const subtotal = items.reduce((s, x) => s + x.price * x.qty, 0);
 
@@ -65,6 +68,7 @@ export function CartProvider({ children }) {
     removeItem,
     setQty,
     clear,
+    replaceItems,
     count,
     subtotal,
     isOpen,
