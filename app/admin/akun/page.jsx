@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/adminAuth";
 import { ADMIN_USER, MIN_PASSWORD, getAccount } from "@/lib/adminAccount";
 import { changeAdminPassword } from "@/app/admin/actions";
+import SalamTest from "@/components/admin/SalamTest";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Akun · Admin DOMANIC", robots: { index: false, follow: false } };
@@ -46,6 +47,7 @@ export default async function AkunPage({ searchParams }) {
         {ERR[searchParams?.e] && <p className="adm__err" role="alert">{ERR[searchParams.e]}</p>}
         <button className="btn btn--solid" type="submit">Simpan</button>
       </form>
+      <SalamTest />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getSql } from "@/lib/db";
 import { getStatus, mapStatus, verifyCallback } from "@/lib/komercePay";
 import { sendEmail, paymentReceivedEmail } from "@/lib/email";
+import { kabariSalam } from "@/lib/salam";
 import { COMMISSION_RATE, HOLD_DAYS, commissionFor } from "@/lib/affiliate";
 
 export const dynamic = "force-dynamic";
@@ -77,6 +78,8 @@ export async function POST(req) {
         set payment_status = 'paid', status = 'paid',
             komerce_payment_id = ${statusPaymentId}, paid_at = now()
         where order_number = ${ord.order_number}`;
+
+      kabariSalam("order.dibayar", ord.order_number);
 
       // Komisi affiliate (best-effort, idempotent via unique order_id).
       // 15% dari subtotal setelah diskon, tanpa ongkir. Masa tahan 7 hari.
