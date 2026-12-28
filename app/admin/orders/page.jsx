@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getSql } from "@/lib/db";
 import { rupiah } from "@/lib/products";
 import { isAdmin } from "@/lib/adminAuth";
+import { kirimKabarTertunda } from "@/lib/salam";
 import OrdersTable from "@/components/admin/OrdersTable";
 
 export const dynamic = "force-dynamic";
@@ -54,6 +55,7 @@ async function fetchData(q, pay) {
 
 export default async function AdminOrders({ searchParams }) {
   if (!isAdmin()) redirect("/admin/login");
+  kirimKabarTertunda();
   const q = (searchParams?.q || "").trim();
   const pay = (searchParams?.pay || "").trim();
   const { orders, month } = await fetchData(q, pay);

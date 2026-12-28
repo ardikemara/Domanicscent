@@ -6,6 +6,7 @@ import { products } from "@/lib/products";
 import { REF_COOKIE, validSlug } from "@/lib/affiliate";
 import { createPayment, getMethods } from "@/lib/komercePay";
 import { searchDestination, quoteJne } from "@/lib/rajaongkir";
+import { kabariSalam } from "@/lib/salam";
 import { sendEmail, personaResultEmail, orderConfirmationEmail, welcomeEmail } from "@/lib/email";
 
 const SHIPPING_FALLBACK = 25000;   // dipakai kalau API ongkir gagal
@@ -268,6 +269,8 @@ export async function createOrder(payload) {
         insert into domanic.leads (source, email, name, phone)
         values ('checkout', ${c.email || null}, ${c.name}, ${c.phone})`;
     });
+
+    kabariSalam("order.dibuat", orderNumber);
 
     // Email konfirmasi order (best-effort, jangan blokir alur order).
     try {

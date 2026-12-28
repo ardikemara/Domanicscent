@@ -58,6 +58,7 @@ export default function PrivasiPage() {
           <li><b>Komerce:</b> nama, email, nomor HP, dan pesanan, buat pembayaran dan pengiriman</li>
           <li><b>JNE (lewat Komerce):</b> nama, nomor HP, dan alamat penerima, buat mengirim paket</li>
           <li><b>Resend:</b> alamat email dan isi email, buat mengirim email dari kami</li>
+          <li><b>Salam (Amanahmu Digital):</b> nama, nomor HP, kota, catatan, dan isi pesanan, buat mengabari tim kami lewat WhatsApp</li>
           <li><b>Supabase dan Vercel:</b> tempat database dan website kami berjalan</li>
           <li><b>Google Analytics dan Meta (Facebook/Instagram):</b> data kunjungan, lihat bagian di bawah</li>
         </ul>

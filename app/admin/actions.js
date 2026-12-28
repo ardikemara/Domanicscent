@@ -8,6 +8,7 @@ import { createSessionCookie, clearSessionCookie, isAdmin } from "@/lib/adminAut
 import { verifyLogin, passwordProblem, saveAccount, startReset, accountForReset } from "@/lib/adminAccount";
 import { calculateTariff, pickJne, storeOrder, requestPickup, printLabel, getDetail, mapKomshipStatus } from "@/lib/komship";
 import { sendEmail, siteUrl, affiliateApprovedEmail, payoutPaidEmail, adminResetEmail } from "@/lib/email";
+import { kirimUji } from "@/lib/salam";
 
 export async function loginAdmin(formData) {
   if (!(await verifyLogin(formData.get("username"), formData.get("password")))) {
@@ -43,6 +44,21 @@ export async function changeAdminPassword(formData) {
     saved = false;
   }
   redirect(saved ? "/admin/akun?ok=1" : "/admin/akun?e=simpan");
+}
+
+// Order uji ke Salam. stamp sama = cek status kabar yang sudah dikirim.
+export async function testSalam(stamp) {
+  guard();
+  const ms = Number(stamp);
+  if (!Number.isSafeInteger(ms) || Math.abs(Date.now() - ms) > 86400000) return { ok: false, message: "Coba kirim order uji baru." };
+  const r = await kirimUji(ms);
+  if (r.belumAktif) return { ok: false, message: "SALAM_ORDER_KEY belum dipasang di Vercel." };
+  if (!r.ok) {
+    const why = { 0: "Salam nggak menjawab.", 400: "Isi kabar ditolak.", 401: "Kunci salah atau sudah dicabut.", 429: "Terlalu sering, coba lagi nanti." };
+    return { ok: false, message: `Gagal (${r.status || "putus"}). ${why[r.status] || "Coba lagi nanti."}` };
+  }
+  const status = (Array.isArray(r.data?.kabar) ? r.data.kabar : []).map((k) => k?.status).filter(Boolean).join(", ");
+  return { ok: true, message: `DMN-UJI-${ms} diterima Salam. Status: ${status || "tidak disebut"}.` };
 }
 
 // Lupa password: kirim link ke email pemulihan. Jawabannya selalu sama, biar
