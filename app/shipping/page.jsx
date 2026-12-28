@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Shipping & Returns · DOMANIC",
   description:
-    "Info pengiriman dan returns Domanic Scent. Ongkir JNE real-time dari Bekasi, gratis ongkir di atas Rp 500.000, garansi 30 hari.",
+    "Info pengiriman dan returns Domanic Scent. Ongkir JNE real-time dari Bekasi, gratis ongkir untuk order pertama dan order di atas Rp 500.000, garansi 30 hari.",
   alternates: { canonical: "/shipping" },
   openGraph: {
     type: "website",
