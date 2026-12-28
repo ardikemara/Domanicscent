@@ -6,11 +6,12 @@ import Link from "next/link";
 import { useCart, rupiah } from "@/components/cart/CartContext";
 import { createOrder, checkPromo, findDestinations, quoteShipping } from "@/app/checkout/actions";
 import { trackBeginCheckout } from "@/lib/analytics";
+import { parseCheckoutLink } from "@/lib/checkoutLink";
 
 const FREE_SHIP_MIN = 500000;
 
 export default function CheckoutPage() {
-  const { items, subtotal, clear, ready } = useCart();
+  const { items, clear, replaceItems, subtotal, ready: cartReady } = useCart();
   const router = useRouter();
 
   const [form, setForm] = useState({ name: "", phone: "", email: "", address: "", city: "", note: "" });
@@ -20,6 +21,22 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [redirecting, setRedirecting] = useState(false);
   const [error, setError] = useState("");
+  const [linkRead, setLinkRead] = useState(false);
+  const ready = cartReady && linkRead;
+
+  // Link checkout dari WhatsApp: isi keranjang + pasang promo, lalu bersihin URL
+  // biar refresh nggak ngulang. Harga nggak ikut link, tetap dihitung server.
+  useEffect(() => {
+    if (!cartReady || linkRead) return;
+    const link = parseCheckoutLink(window.location.search);
+    if (link.items.length > 0) replaceItems(link.items);
+    if (link.promo) {
+      setPromo(link.promo);
+      applyPromo(link.promo, link.items.length > 0 ? link.items : items);
+    }
+    if (link.found) router.replace(`/checkout${link.rest}`, { scroll: false });
+    setLinkRead(true);
+  }, [cartReady, linkRead]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Tujuan pengiriman (autocomplete RajaOngkir) + ongkir real-time JNE
   const [destQuery, setDestQuery] = useState("");
@@ -74,10 +91,10 @@ export default function CheckoutPage() {
   // begin_checkout sekali per mount (refresh halaman = fire lagi, itu normal).
   const trackedRef = useRef(false);
   useEffect(() => {
-    if (trackedRef.current || items.length === 0) return;
+    if (!ready || trackedRef.current || items.length === 0) return;
     trackedRef.current = true;
     trackBeginCheckout(items.map((it) => ({ slug: it.slug, qty: it.qty })));
-  }, [items]);
+  }, [items, ready]);
 
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
@@ -86,10 +103,11 @@ export default function CheckoutPage() {
   const discount = promoState.valid ? promoState.discount : 0;
   const total = Math.max(0, subtotal - discount + (shipping || 0));
 
-  async function applyPromo() {
+  async function applyPromo(code = promo, cart = items) {
+    if (cart.length === 0) return;
     setChecking(true);
-    const lines = items.map((it) => ({ slug: it.slug, lineTotal: it.price * it.qty }));
-    const res = await checkPromo(promo, subtotal, lines);
+    const lines = cart.map((it) => ({ slug: it.slug, lineTotal: it.price * it.qty }));
+    const res = await checkPromo(code, lines.reduce((s, l) => s + l.lineTotal, 0), lines);
     setPromoState({ discount: res.discount || 0, message: res.message || "", valid: !!res.valid, freeship: !!res.freeship });
     setChecking(false);
   }
@@ -232,7 +250,7 @@ export default function CheckoutPage() {
 
           <div className="promoform">
             <input value={promo} onChange={(e) => setPromo(e.target.value)} placeholder="Kode promo (mis. DOMANIC10)" />
-            <button type="button" onClick={applyPromo} disabled={checking}>{checking ? "..." : "Pakai"}</button>
+            <button type="button" onClick={() => applyPromo()} disabled={checking}>{checking ? "..." : "Pakai"}</button>
           </div>
           {promoState.message && (
             <p className={`promoform__msg ${promoState.valid ? "ok" : "bad"}`}>{promoState.message}</p>
