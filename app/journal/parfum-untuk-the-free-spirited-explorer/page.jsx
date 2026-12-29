@@ -14,6 +14,7 @@ export const metadata = {
     title: meta.title,
     description: meta.description,
     publishedTime: meta.date,
+    modifiedTime: meta.updated,
     images: [{ url: "/images/journal/explorer-artikel-hero.jpg", width: 1200, height: 800 }],
   },
   twitter: { card: "summary_large_image" },
@@ -25,6 +26,7 @@ const articleJsonLd = {
   headline: meta.title,
   description: meta.description,
   datePublished: meta.date,
+  dateModified: meta.updated,
   image: ["https://www.domanicscent.com/images/journal/explorer-artikel-hero.jpg"],
   author: { "@type": "Organization", name: "Domanic Scent" },
   publisher: { "@type": "Organization", name: "Domanic Scent", url: "https://www.domanicscent.com" },
@@ -48,6 +50,14 @@ const articleFaqs = [
   {
     q: "Lily Wood wanginya seperti apa?",
     a: "Fresh, floral lembut, dengan dasar kayu yang halus. Wanginya bersih dan mudah disukai, cocok untuk kepribadian yang spontan dan suka bergerak, tanpa terasa berlebihan.",
+  },
+  {
+    q: "Lily Wood bisa dipakai pria?",
+    a: "Bisa. Lily Wood itu unisex. Perpaduan litchi, bergamot, mawar, cedar, dan vetiver terasa segar dan netral, jadi nyaman dipakai pria maupun wanita.",
+  },
+  {
+    q: "Berapa semprot Lily Wood untuk sehari-hari?",
+    a: "2 sampai 3 semprot sudah cukup di luar ruangan. Di ruang tertutup atau ber-AC, cukup 2 semprot supaya nggak mengganggu orang sebelah.",
   },
 ];
 
@@ -74,7 +84,7 @@ export default function Article() {
       />
       <p className="eyebrow">{meta.eyebrow}</p>
       <h1>Parfum untuk The Free-Spirited Explorer</h1>
-      <p className="article__meta">{meta.dateDisplay} · {meta.readTime} baca</p>
+      <p className="article__meta">{meta.dateDisplay} · diperbarui {meta.updatedDisplay} · {meta.readTime} baca</p>
 
       <p className="infopage__lead">
         Parfum yang cocok untuk The Free-Spirited Explorer adalah parfum fresh yang ringan dan mudah
@@ -111,11 +121,16 @@ export default function Article() {
             <tr><th>Lapisan</th><th>Aroma Lily Wood</th></tr>
           </thead>
           <tbody>
-            <tr><td>Top notes</td><td>Fresh dan ringan, bersih</td></tr>
-            <tr><td>Middle notes</td><td>Floral lembut, tidak berat</td></tr>
-            <tr><td>Base notes</td><td>Kayu halus yang menenangkan (<Link href="/journal/kamus-istilah-parfum#cashmeran">cashmeran</Link>, cedar, <Link href="/journal/kamus-istilah-parfum#vetiver">vetiver</Link>)</td></tr>
+            <tr><td>Top notes (pembuka)</td><td>Litchi, rhubarb, bergamot, nutmeg</td></tr>
+            <tr><td>Middle notes (jantung)</td><td>Turkish rose, peony, musk, petalia, vanilla</td></tr>
+            <tr><td>Base notes (dasar)</td><td><Link href="/journal/kamus-istilah-parfum#cashmeran">Cashmeran</Link>, incense, cedar, Haitian <Link href="/journal/kamus-istilah-parfum#vetiver">vetiver</Link></td></tr>
           </tbody>
         </table>
+        <p>
+          Urutannya begini: litchi dan bergamot kasih segar di awal, rhubarb nambah sentuhan asam yang
+          sedikit nakal, lalu mawar dan peony muncul lembut di tengah. Terakhir cedar dan vetiver yang
+          bikin wanginya membumi, jadi segarnya nggak terasa kosong.
+        </p>
         <p>
           Meski wanginya ringan, Lily Wood tetap{" "}
           <Link href="/journal/apa-itu-extrait-de-parfum">extrait de parfum</Link>, jadi tetap tahan
@@ -129,13 +144,49 @@ export default function Article() {
       <section className="infopage__item">
         <h2>Kapan paling pas dipakai</h2>
         <p>
-          Lily Wood cocok jadi wangi harian: ke kantor, jalan-jalan, ketemu teman, atau aktivitas
-          padat yang pindah-pindah tempat. Ringan tapi hadir, nemenin tanpa berat.
+          Lily Wood paling pas untuk siang, weekend, dan aktivitas outdoor. Ini contoh satu hari yang
+          pindah-pindah, dan cara pakainya di tiap momen.
+        </p>
+        <table className="article__table">
+          <thead>
+            <tr><th>Momen</th><th>Cara pakai</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pagi sebelum berangkat</td><td>2 sampai 3 semprot di leher dan pergelangan, saat kulit masih lembap habis mandi</td></tr>
+            <tr><td>Kerja di ruang ber-AC</td><td>Cukup 2 semprot. Ruangan tertutup bikin wangi lebih terasa oleh orang sebelah</td></tr>
+            <tr><td>Jalan di luar ruangan</td><td>Semprot sebelum keluar, fokus di titik yang nggak kena matahari langsung</td></tr>
+            <tr><td>Bepergian</td><td>Simpan botol di tas, jauh dari panas. Jangan ditinggal di mobil</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Soal jumlah semprot di kantor, ada panduan khusus di{" "}
+          <Link href="/journal/berapa-semprot-parfum-sebelum-meeting">berapa semprot parfum sebelum
+          meeting</Link>. Soal botol, baca{" "}
+          <Link href="/journal/cara-menyimpan-parfum">cara menyimpan parfum</Link>.
         </p>
         <figure className="article__fig article__fig--notes">
           <img src="/images/journal/explorer-artikel-scene.jpg" alt="Lily Wood dipakai untuk aktivitas harian yang aktif, extrait de parfum fresh Domanic" width="960" height="960" loading="lazy" />
           <figcaption>Wangi yang ikut kamu pindah tempat, dari pagi ke sore.</figcaption>
         </figure>
+      </section>
+
+      <section className="infopage__item">
+        <h2>Lily Wood atau yang lain?</h2>
+        <p>
+          Nggak semua momen butuh wangi segar. Kalau yang kamu cari beda, bisa jadi parfum lain lebih
+          pas.
+        </p>
+        <table className="article__table">
+          <thead>
+            <tr><th>Kalau kamu mau</th><th>Pilih</th><th>Karakter</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Segar, santai, aktif seharian</td><td><Link href="/products/lily-wood">Lily Wood</Link></td><td>Fresh, floral-woody</td></tr>
+            <tr><td>Lembut dan anggun untuk acara</td><td><Link href="/products/whisper">Whisper</Link></td><td>Soft floral</td></tr>
+            <tr><td>Hangat dan dalam untuk malam</td><td><Link href="/products/velvet-rum">Velvet Rum</Link></td><td>Gourmand</td></tr>
+            <tr><td>Berani dan menonjol</td><td><Link href="/products/oud-majesty">Oud Majesty</Link></td><td>Fruity-floral</td></tr>
+          </tbody>
+        </table>
       </section>
 
       <section className="infopage__item">
