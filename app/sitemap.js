@@ -36,7 +36,7 @@ export default function sitemap() {
 
   const articlePages = publishedArticles().map((a) => ({
     url: `${BASE}/journal/${a.slug}`,
-    lastModified: new Date(a.date),
+    lastModified: new Date(a.updated || a.date),
     changeFrequency: "monthly",
     priority: 0.6,
   }));

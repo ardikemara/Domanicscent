@@ -163,8 +163,9 @@ export default function Article() {
 
       <div className="infopage__foot">
         <p>
-          Artikel berikutnya di Journal: parfum untuk kamu yang nggak betah diam di satu tempat, The
-          Free-Spirited Explorer.
+          Artikel berikutnya di Journal:{" "}
+          <Link href="/journal/parfum-untuk-the-free-spirited-explorer">parfum untuk The Free-Spirited
+          Explorer</Link>, buat kamu yang nggak betah diam di satu tempat.
         </p>
       </div>
     </article>
