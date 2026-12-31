@@ -52,7 +52,7 @@ export default function SyaratPage() {
       <section className="infopage__item">
         <h2>Pengiriman dan garansi</h2>
         <p>
-          Paket dikirim dari Bekasi lewat JNE. Estimasi waktu tampil di checkout dan bisa berubah tergantung kurir. Detailnya di <Link href="/shipping">halaman shipping</Link>. Barang rusak atau bermasalah ikut <Link href="/garansi">garansi 30 hari</Link>.
+          Paket dikirim dari gudang kami di Bekasi atau Cibubur lewat JNE. Estimasi waktu tampil di checkout dan bisa berubah tergantung kurir. Detailnya di <Link href="/shipping">halaman shipping</Link>. Barang rusak atau bermasalah ikut <Link href="/garansi">garansi 30 hari</Link>.
         </p>
       </section>
 
