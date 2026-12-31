@@ -43,7 +43,7 @@ export default function Footer() {
       <div className="wrap foot__bar">
         <span>© 2026 Domanic Scent. All rights reserved.</span>
         <div className="pays">
-          <span>QRIS</span><span>GoPay</span><span>OVO</span><span>VA Bank</span><span>Visa</span><span>Mastercard</span>
+          <span>QRIS</span><span>GoPay</span><span>OVO</span><span>VA Bank</span>
         </div>
       </div>
     </footer>

@@ -36,11 +36,11 @@ const faqs = [
   },
   {
     q: "Pembayarannya bisa pakai apa aja?",
-    a: "QRIS, GoPay, OVO, virtual account bank, Visa, dan Mastercard.",
+    a: "QRIS (bisa lewat GoPay, OVO, Dana, ShopeePay, atau m-banking) dan virtual account bank.",
   },
   {
     q: "Ongkirnya berapa?",
-    a: "Gratis ongkir untuk order pertama, dan untuk semua order di atas Rp 500.000. Selain itu, ongkir dihitung otomatis pakai tarif JNE dari gudang kami di Bekasi, jadi kamu bayar sesuai tujuanmu. Order pertama juga bisa pakai kode DOMANIC10 buat 10% off, digabung sama gratis ongkirnya.",
+    a: "Gratis ongkir untuk order pertama, dan untuk semua order di atas Rp 500.000. Selain itu, ongkir dihitung otomatis pakai tarif JNE dari Bekasi, jadi kamu bayar sesuai tujuanmu. Gudang kami ada di Bekasi dan Cibubur. Order pertama juga bisa pakai kode DOMANIC10 buat 10% off, digabung sama gratis ongkirnya.",
   },
   {
     q: "Kalau ada kendala sama order aku gimana?",

@@ -225,7 +225,7 @@ export default function CheckoutPage() {
                 ))}
               </ul>
             )}
-            <p className="field__hint">Dipakai buat hitung ongkir JNE dari gudang kami di Bekasi.</p>
+            <p className="field__hint">Dipakai buat hitung ongkir JNE dari Bekasi.</p>
           </div>
           <div className="field">
             <label>Catatan (opsional)</label>
