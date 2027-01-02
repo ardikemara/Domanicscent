@@ -11,6 +11,7 @@ export default function sitemap() {
   const staticPages = [
     { url: `${BASE}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${BASE}/persona`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/blending`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE}/faq`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE}/shipping`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE}/garansi`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
