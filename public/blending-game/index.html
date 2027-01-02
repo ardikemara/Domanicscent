@@ -171,18 +171,18 @@ let hasil=null,giliran=0;
 async function gambarKartu(){
   hasil=null;const no=++giliran,st=S,p=P[st.juara],t=TINGKAT[tingkat(st.nilai)],nama=$('nama').value.trim();
   try{await Promise.race([Promise.all(['500 90px "Cormorant Garamond"','italic 500 60px "Cormorant Garamond"','40px Questrial'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
-  const [or,bt]=await Promise.all([muat(`p${WAJAH[st.w]}-${st.n?'senang':'biasa'}`),muat('botol-'+st.juara)]);
+  const [or,bt,lt]=await Promise.all([muat(`p${WAJAH[st.w]}-${st.n?'senang':'biasa'}`),muat('botol-'+st.juara),muat('latar-kartu-'+st.juara).catch(()=>null)]);
   if(no!==giliran)return;
   const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),[a,tx,em]=WARNA[st.juara];
-  x.fillStyle=a;x.fillRect(0,0,1080,1920);x.textAlign='center';x.textBaseline='alphabetic';
-  const tulis=(s,y,uk,f,warna=tx,maks=940)=>{x.font=f.replace('#',uk);while(uk>24&&x.measureText(s).width>maks)x.font=f.replace('#',uk-=2);x.fillStyle=warna;x.fillText(s,540,y)},SER='500 #px "Cormorant Garamond",Georgia,serif',SI='italic '+SER,SAN='#px Questrial,sans-serif';
+  x.fillStyle=a;x.fillRect(0,0,1080,1920);if(lt)x.drawImage(lt,0,0,1080,1920);x.textAlign='center';x.textBaseline='alphabetic';
+  const tulis=(s,y,uk,f,warna=tx,maks=760)=>{x.font=f.replace('#',uk);while(uk>24&&x.measureText(s).width>maks)x.font=f.replace('#',uk-=2);x.fillStyle=warna;x.fillText(s,540,y)},SER='500 #px "Cormorant Garamond",Georgia,serif',SI='italic '+SER,SAN='#px Questrial,sans-serif';
   tulis('D O M A N I C',176,36,SAN);
-  tulis(st.n?(nama?`Selamat, ${nama}!`:'Selamat!'):(nama?`Ayo lagi, ${nama}!`:'Ayo coba lagi!'),306,110,SER);
+  tulis(st.n?(nama?`Selamat, ${nama}!`:'Selamat!'):(nama?`Ayo lagi, ${nama}!`:'Ayo coba lagi!'),306,110,SER,tx,690);
   tulis(st.n?'Sekarang kamu resmi jadi':'Sebentar lagi kamu jadi',370,38,SAN);
-  tulis((t[1]?t[1]+' ':'')+t[2],480,100,SI,em,960);
+  tulis((t[1]?t[1]+' ':'')+t[2],480,100,SI,em);
   tulis('Domanic Scent',552,54,SER);
   // foto pelanggan dan botol asli, dibingkai seperti cover feed
-  const bx=190,by=606,bw=700,bh=760,sk=bw/720,g0=by-218*sk;x.save();x.beginPath();x.rect(bx,by,bw,bh);x.clip();x.drawImage(or,bx,g0,bw,1280*sk);
+  const bx=190,by=606,bw=700,bh=760,sk=bw/720,g0=by-218*sk;x.save();x.shadowColor='#0009';x.shadowBlur=46;x.shadowOffsetY=20;x.fillRect(bx,by,bw,bh);x.restore();x.save();x.beginPath();x.rect(bx,by,bw,bh);x.clip();x.drawImage(or,bx,g0,bw,1280*sk);
   const lw=bw*.234,lh=lw*480/315,lx=bx+bw*.695,ly=g0+1280*sk*.576;x.save();x.translate(lx+lw*.51,ly+lh*.985);x.scale(1,.12);const gr=x.createRadialGradient(0,0,8,0,0,lw*.62);gr.addColorStop(0,'#2a1608c0');gr.addColorStop(1,'#2a160800');x.fillStyle=gr;x.fillRect(-lw,-lw,lw*2,lw*2);x.restore();x.drawImage(bt,lx,ly,lw,lh);x.restore();
   tulis(String(st.nilai),1476,92,SAN,em);tulis(`skor, ${st.n} botol jadi dalam 60 detik`,1524,33,SAN);
   // ajakan untuk yang melihat kartu ini di Story
