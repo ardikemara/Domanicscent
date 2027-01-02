@@ -11,7 +11,11 @@ export const metadata = {
     title: "Domanic Blending · Berani meracik dalam 60 detik?",
     description: "Kenali top, middle, dan base note, lalu layani pelangganmu. Gratis, main langsung dari HP.",
     url: "/blending",
-    images: [{ url: "/images/blending/og.jpg", width: 1200, height: 630, alt: "Game Domanic Blending" }],
+    siteName: "DOMANIC",
+    locale: "id_ID",
+    type: "website",
+    // ganti nama file kalau gambarnya berubah, supaya WhatsApp dan Facebook tidak memakai cache lama
+    images: [{ url: "/images/blending/og-kertas.jpg", width: 1200, height: 630, alt: "Game Domanic Blending" }],
   },
 };
 
