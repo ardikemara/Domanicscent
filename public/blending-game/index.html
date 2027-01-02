@@ -191,7 +191,6 @@ function selesai(){
 }
 // Kartu hasil 1080 x 1920. Bagian penting di antara y 230 dan 1600 supaya tidak tertutup tombol Story.
 const WARNA=[['#87401f','#451a10'],['#5d7139','#2f3d20'],['#b06a63','#6f3a3a'],['#7a2a31','#33101a']];
-const KATA=[['Tenang, hangat, paling hidup setelah jam sebelas malam.','Racikanmu bikin orang betah ngobrol sampai larut.'],['Ringan, penasaran, dan tasnya selalu siap duluan.','Racikanmu seperti pagi pertama di tempat baru.'],['Bicaranya pelan, tapi justru paling didengar.','Racikanmu lembut, dan diam-diam diingat.'],['Masuk ruangan, dan semua orang tahu kamu datang.','Racikanmu tegas, manisnya cuma di depan.']];
 const TINGKAT=[[2300,'Master','Perfume Specialist'],[1500,'Senior','Perfume Specialist'],[700,'','Perfume Specialist'],[-1,'Calon','Perfume Specialist']];
 const tingkat=n=>TINGKAT.findIndex(t=>n>=t[0]);
 const muat=(svg,w,h)=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" `).replace('style="width:100%;height:100%"','').replace(/<text[\s\S]*?<\/text>/g,''))});
@@ -219,9 +218,11 @@ async function gambarKartu(){
   x.drawImage(or,kiri,1260-551,500,551);x.fillStyle='#96582f';x.fillRect(0,1260,1080,100);x.fillStyle='#d79a68';x.fillRect(0,1260,1080,10);
   const bw=330,bh2=bw*170/110;x.drawImage(bt,bx,1332-bh2,bw,bh2);const sk=bw/110;x.fillStyle='#2a2420';x.font=`${9.4*sk}px Questrial,sans-serif`;x.fillText('DOMANIC',bx+55*sk,1332-bh2+107*sk);x.font=`${10*sk}px Questrial,sans-serif`;x.fillText(p.n,bx+55*sk,1332-bh2+127*sk);
   x.fillStyle=b;x.fillRect(0,1360,1080,560);
-  tulis(String(st.nilai),1494,128,SAN,'#ffd78a');tulis(`skor, ${st.n} botol jadi dalam 60 detik`,1556,38,SAN);
-  tulis(st.n?KATA[st.juara][st.gaya]:'Pelanggannya masih menunggu.',1632,48,SI,'#fffaf0',940);
-  tulis('domanicscent.com/blending',1706,36,SAN,'#f0dcc2');
+  tulis(String(st.nilai),1470,112,SAN,'#ffd78a');tulis(`skor, ${st.n} botol jadi dalam 60 detik`,1522,34,SAN);
+  // ajakan untuk yang melihat kartu ini di Story
+  x.fillStyle='#fffaf0';x.beginPath();x.roundRect?x.roundRect(110,1556,860,146,40):x.rect(110,1556,860,146);x.fill();
+  tulis('Mau main sambil belajar parfum juga?',1612,37,SAN,'#5a3526',800);tulis('Klik link di bio @domanicscent_official',1668,41,SAN,'#2a1a14',800);
+  tulis('atau buka domanicscent.com/blending',1752,35,SAN,'#f0dcc2');
   const url=c.toDataURL('image/png');hasil=new Blob([Uint8Array.from(atob(url.split(',')[1]),h=>h.charCodeAt(0))],{type:'image/png'});$('kartu').src=url;$('kartu').alt=`Kartu hasil: ${(t[1]+' '+t[2]).trim()} Domanic Scent, skor ${st.nilai}`;
 }
 let unduhan=null;try{window.claude&&claude.use&&claude.use('downloads').then(d=>unduhan=d,()=>{})}catch(e){}
