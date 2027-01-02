@@ -15,8 +15,10 @@ h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height
 .hud i,.sabar i{display:block;height:100%;transform-origin:left;background:#9a7434}
 #suara{position:absolute;z-index:6;top:max(3px,calc(env(safe-area-inset-top) - 7px));right:6px;width:44px;height:44px;border:0;background:none;color:#3a2c21;padding:11px;cursor:pointer}
 .pentas{position:relative;container-type:size;overflow:hidden;background:#dccdb5}
-.adegan{--w:max(100cqw,69cqh);position:absolute;left:50%;bottom:calc(var(--w)*-.33);width:var(--w);aspect-ratio:9/16;transform:translateX(-50%)}
+.adegan{--w:max(min(100cqw,92cqh),69cqh);position:absolute;left:50%;bottom:calc(var(--w)*-.33);width:var(--w);aspect-ratio:9/16;transform:translateX(-50%)}
 .adegan img{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* layar pendek: dinding kayu dan meja disambung ke kiri dan kanan */
+.adegan::before,.adegan::after{content:"";position:absolute;top:0;bottom:0;width:60%;background:url(img/peracik.webp) 0 0/1900% 100%}.adegan::before{right:calc(100% - 1px)}.adegan::after{left:calc(100% - 1px);transform:scaleX(-1)}
 #panggung{flex:1;min-height:200px}
 #orang img{transition:opacity .28s;opacity:0}#orang .ada{opacity:1}
 .botol{position:absolute;left:69.5%;top:57.6%;width:23.4%;aspect-ratio:315/480}
@@ -24,8 +26,8 @@ h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height
 .adegan .botol img{inset:0}.botol .bening{filter:grayscale(1) brightness(1.1) contrast(.92)}.botol .isi{transition:clip-path .35s;filter:saturate(1.05)}
 .botol u{position:absolute;left:27%;right:27%;top:59%;height:9%;background:linear-gradient(90deg,#f4f4f3,#efefec,#e3e2dd);color:#2a2420;text-decoration:none;text-align:center;font-size:clamp(11px,3.3cqw,17px);line-height:1}
 .botol.jadi{animation:jadi .45s}@keyframes jadi{40%{transform:translateY(-10px) scale(1.05)}}
-#kata{position:absolute;z-index:1;top:calc(max(10px,env(safe-area-inset-top)) + 53px);left:16px;right:16px;background:#fffdf8;border-radius:6px;padding:12px 16px 14px;font-size:17px;box-shadow:0 6px 18px #5a402626}
-#kata p{margin:0 0 9px}.sabar{height:3px;background:#e5d9c6;overflow:hidden}.sabar i{background:#5f7350}.sabar.tipis i{background:#a8452f}
+#kata{flex:none;background:#fffdf8;padding:8px 18px 12px;font-size:17px;line-height:1.35}
+#kata p{margin:0 0 9px;min-height:2.7em;display:grid;align-content:center}.sabar{height:3px;background:#e5d9c6;overflow:hidden}.sabar i{background:#5f7350}.sabar.tipis i{background:#a8452f}
 #lompat{position:absolute;right:7%;top:42%;font-size:21px;background:#fffdf8;border-radius:20px;padding:4px 14px;opacity:0;pointer-events:none}
 #lompat.ya{animation:naik 1s}@keyframes naik{0%{opacity:0;transform:translateY(14px)}25%,70%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
 #rak{padding:12px 16px max(18px,env(safe-area-inset-bottom))}
@@ -52,13 +54,12 @@ h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height
 #nama{width:100%;height:52px;border:1px solid #b79f82;border-radius:4px;background:#fffdf8;color:#3a2c21;font:18px Questrial,sans-serif;padding:0 14px;margin-bottom:10px;-webkit-user-select:text;user-select:text}#nama::placeholder{color:#7d6a54}
 #kabar{min-height:22px;margin:8px 0;text-align:center;font-size:15px;color:#6d5a45}#akhir .kedua{margin-top:10px}
 :focus-visible{outline:3px solid #9a7434;outline-offset:2px}
-@media(max-height:700px){#kata{position:static;border-radius:0;box-shadow:none;border-bottom:1px solid #e5d9c6}.hud{min-height:44px;padding-block:6px}.hud,#suara{height:44px}#suara{top:0}#rak{padding-top:9px}#rak p{margin-bottom:8px}
-.pentas:not(.polos)::before{content:"";position:absolute;inset:-24px;background:linear-gradient(#d3b995 76%,#cfae84 76%);filter:blur(6px)}.adegan{--w:max(84cqw,69cqh);-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}#bahan{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#bahan button{flex-direction:column;gap:2px;height:92px;padding:0 2px 6px;font-size:13.5px;text-align:center}#bahan img{width:100%;height:58px}#kata{font-size:16px;padding:9px 16px 10px}#kata p{margin-bottom:7px}#teks{min-height:0}.resep img{width:36px;height:36px}}
+@media(max-height:760px){.hud{min-height:44px;padding-block:6px}.hud,#suara{height:44px}#suara{top:0}#rak{padding-top:9px}#rak p{margin-bottom:8px}#bahan{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#bahan button{flex-direction:column;gap:2px;height:92px;padding:0 2px 6px;font-size:13.5px;text-align:center}#bahan img{width:100%;height:58px}#kata{font-size:16px;padding:5px 16px 9px}#kata p{margin-bottom:6px}#teks{min-height:0}.resep img{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div id="app">
 <div class="hud"><b id="detik">60</b><span><i id="garis"></i></span><b id="nilai">0</b></div><button id="suara" aria-label="Matikan suara"></button>
-<div id="panggung" class="pentas"><div class="adegan"><div id="orang"><img alt=""><img alt=""></div><div id="botol" class="botol"></div></div><div id="lompat" aria-live="polite"></div></div>
 <div id="kata"><p id="pesan"></p><div class="sabar" id="sabar"><i></i></div></div>
+<div id="panggung" class="pentas"><div class="adegan"><div id="orang"><img alt=""><img alt=""></div><div id="botol" class="botol"></div></div><div id="lompat" aria-live="polite"></div></div>
 <div id="rak"><p id="tahap"></p><div id="bahan"></div></div>
 
 <section class="layar" id="awal"><a id="pulang" href="/" target="_top">DOMANIC</a><div class="pentas"><div class="adegan"><img src="img/p1-senang.webp" alt="Pelanggan dari kertas berlapis di meja Domanic"><div class="botol"><img src="img/botol-0.webp" alt="Botol Velvet Rum"></div></div></div><div class="isi2"><h1>Domanic Blending</h1>
