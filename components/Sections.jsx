@@ -89,6 +89,28 @@ export function WhyDomanic() {
   );
 }
 
+export function BlendingTeaser() {
+  return (
+    <section className="blend" id="blending">
+      <div className="wrap blend__inner">
+        <div className="blend__txt">
+          <p className="eyebrow">Domanic Blending</p>
+          <h2>Sekarang giliran kamu yang meracik</h2>
+          <p>
+            Kenalan dulu sama top, middle, dan base note. Lalu layani pelangganmu dalam 60 detik,
+            dan lihat kamu pantas jadi Perfume Specialist atau belum.
+          </p>
+          <Link className="btn blend__btn" href="/blending">Mulai meracik</Link>
+        </div>
+        <div className="blend__media" aria-hidden="true">
+          <img src="/images/blending/main.webp" alt="" width="540" height="1169" loading="lazy" />
+          <img src="/images/blending/kartu.webp" alt="" width="540" height="960" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Story() {
   return (
     <section className="story" id="story">

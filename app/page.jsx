@@ -3,6 +3,7 @@ import {
   Collection,
   PersonaTeaser,
   WhyDomanic,
+  BlendingTeaser,
   Story,
   JournalTeaser,
   Newsletter,
@@ -48,6 +49,7 @@ export default function Home() {
       <Collection />
       <PersonaTeaser />
       <WhyDomanic />
+      <BlendingTeaser />
       <Story />
       <JournalTeaser />
       <Newsletter />

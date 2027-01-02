@@ -112,6 +112,21 @@ header{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.8);
 .usp__txt p{font-size:.95rem;color:var(--charcoal);opacity:.82}
 
 /* story */
+/* Teaser game Domanic Blending (homepage) + halaman /blending */
+.blend{background:#2A1A14;color:var(--off-white);overflow:hidden}
+.blend__inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.blend__txt{padding-block:80px}
+.blend .eyebrow{color:var(--beige)}
+.blend__txt h2{font-family:var(--disp);font-weight:400;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.2;margin:14px 0 16px}
+.blend__txt p:not(.eyebrow){color:var(--beige);max-width:44ch;margin-bottom:30px}
+.blend__btn{background:var(--cream);color:var(--charcoal)}
+.blend__btn:hover{background:var(--off-white)}
+.blend__media{display:flex;justify-content:center;gap:20px;height:460px;padding-top:48px}
+.blend__media img{width:230px;height:auto;align-self:flex-start;border-radius:22px;border:5px solid #4A3226}
+.blend__media img+img{margin-top:56px}
+@media(max-width:800px){.blend__inner{grid-template-columns:minmax(0,1fr);gap:0;text-align:center}.blend__txt{padding-block:72px 0}.blend__txt p:not(.eyebrow){margin-inline:auto}.blend__media{height:330px;padding-top:40px;gap:14px}.blend__media img{width:min(44vw,190px)}.blend__media img+img{margin-top:36px}}
+.blendgame{display:block;position:fixed;inset:0;width:100%;height:100%;border:0;background:#2A1A14}
+
 .story{position:relative;overflow:hidden;background:var(--umber);color:var(--off-white);text-align:center}
 .story__bg{position:absolute;inset:0;pointer-events:none;
   background:url("/images/silk-fragrance-identity.webp") center/cover no-repeat;opacity:1}
