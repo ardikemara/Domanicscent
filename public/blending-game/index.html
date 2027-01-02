@@ -189,14 +189,14 @@ async function gambarKartu(){
   x.fillStyle=tx;x.fillRect(110,1560,860,140);
   tulis('Mau main sambil belajar parfum juga?',1614,36,SAN,a,800);tulis('Klik link di bio @domanicscent_official',1668,41,SAN,a,800);
   tulis('atau buka domanicscent.com/blending',1752,35,SAN);
-  const url=c.toDataURL('image/png');hasil=new Blob([Uint8Array.from(atob(url.split(',')[1]),h=>h.charCodeAt(0))],{type:'image/png'});$('kartu').src=url;$('kartu').alt=`Kartu hasil: ${(t[1]+' '+t[2]).trim()} Domanic Scent, skor ${st.nilai}`;
+  const url=c.toDataURL('image/jpeg',.92);hasil=new Blob([Uint8Array.from(atob(url.split(',')[1]),h=>h.charCodeAt(0))],{type:'image/jpeg'});$('kartu').src=url;$('kartu').alt=`Kartu hasil: ${(t[1]+' '+t[2]).trim()} Domanic Scent, skor ${st.nilai}`;
 }
 let unduhan=null;try{window.claude&&claude.use&&claude.use('downloads').then(d=>unduhan=d,()=>{})}catch(e){}
 async function unduh(){
-  const k=$('kabar'),f='domanic-blending.png';if(!hasil)return k.textContent='Kartunya masih disiapkan, coba sebentar lagi.';
+  const k=$('kabar'),f='domanic-blending.jpg';if(!hasil)return k.textContent='Kartunya masih disiapkan, coba sebentar lagi.';
   try{
     if(unduhan){await unduhan.save({filename:f,data:hasil});k.textContent='Tersimpan. Tinggal unggah ke Story.';return}
-    const fl=new File([hasil],f,{type:'image/png'});
+    const fl=new File([hasil],f,{type:'image/jpeg'});
     if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[fl]})){await navigator.share({files:[fl]});return}
     const a=document.createElement('a');a.href=URL.createObjectURL(hasil);a.download=f;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);k.textContent='Kalau belum tersimpan, tekan lama gambarnya lalu simpan.';
   }catch(e){k.textContent=e&&(e.code==='declined'||e.name==='AbortError')?'':'Belum bisa diunduh di sini. Tekan lama gambarnya, lalu simpan.'}
