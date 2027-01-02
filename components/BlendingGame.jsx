@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { trackBlending } from "@/lib/analytics";
 
-const EVENTS = new Set(["start", "finish", "download"]);
+const EVENTS = new Set(["start", "finish", "download", "share", "invite"]);
 
 export default function BlendingGame() {
   useEffect(() => {

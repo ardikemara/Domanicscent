@@ -48,7 +48,7 @@ h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height
 .lapis{position:absolute;z-index:1;right:5%;top:50%;transform:translateY(-42%);width:45%;list-style:none;margin:0;padding:4px 18px;background:#fffdf8ee;box-shadow:0 10px 24px #5a402638;font:500 24px/1.1 "Cormorant Garamond",Georgia,serif}.lapis li{padding:12px 0}.lapis li+li{border-top:1px solid #cdb795}.lapis small{display:block;font:14.5px/1.4 Questrial,sans-serif;margin-top:3px;color:#6d5a45}
 .gelar{position:absolute;z-index:1;right:0;bottom:27%;width:40%;list-style:none;margin:0;padding:0;font-size:15px}.gelar li{background:#fffdf8e8;padding:9px 6px 9px 12px;margin-top:5px}.gelar .aku{background:#4a3c2e;color:#faf7f2}
 .resep{list-style:none;padding:0;margin:0 0 16px}.resep li{display:flex;align-items:center;gap:6px;padding:4px 0;border-top:1px solid #ddcfb9}.resep b{flex:1;font-weight:400;font-size:17px}.resep img{width:46px;height:46px;border-radius:50%;object-fit:cover}
-.dua{display:flex;gap:10px}.utama{display:block;width:100%;min-height:54px;border:1px solid #4a3c2e;border-radius:4px;background:#4a3c2e;color:#faf7f2;font-size:17.5px;text-align:center;cursor:pointer;padding:14px 8px;text-decoration:none}.kedua{background:none;color:#3a2c21;border-color:#b79f82}.dua .utama{flex:1}#kelas .dua .utama:last-child{flex:2}
+.dua{display:flex;gap:10px}.ajak{min-height:44px;margin:6px auto -8px;padding:8px 16px;border:0;background:none;color:#3a2c21;font-size:16.5px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b79f82;cursor:pointer}.utama{display:block;width:100%;min-height:54px;border:1px solid #4a3c2e;border-radius:4px;background:#4a3c2e;color:#faf7f2;font-size:17.5px;text-align:center;cursor:pointer;padding:14px 8px;text-decoration:none}.kedua{background:none;color:#3a2c21;border-color:#b79f82}.dua .utama{flex:1}#kelas .dua .utama:last-child{flex:2}
 #akhir .isi2{padding-top:18px}#kartu{display:block;width:min(74%,46vh);aspect-ratio:9/16;margin:0 auto 16px;box-shadow:0 10px 30px #5a402633;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
 #nama{width:100%;height:52px;border:1px solid #b79f82;border-radius:4px;background:#fffdf8;color:#3a2c21;font:18px Questrial,sans-serif;padding:0 14px;margin-bottom:10px;-webkit-user-select:text;user-select:text}#nama::placeholder{color:#7d6a54}
 #kabar{min-height:22px;margin:8px 0;text-align:center;font-size:15px;color:#6d5a45}#akhir .kedua{margin-top:10px}
@@ -63,14 +63,14 @@ h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height
 
 <section class="layar" id="awal"><a id="pulang" href="/" target="_top">DOMANIC</a><div class="pentas"><div class="adegan"><img src="img/p1-senang.webp" alt="Pelanggan dari kertas berlapis di meja Domanic"><div class="botol"><img src="img/botol-0.webp" alt="Botol Velvet Rum"></div></div></div><div class="isi2"><h1>Domanic Blending</h1>
 <p class="seri">Seri Perfume Specialist Domanic</p><p>Belajar bikin parfum ala Domanic, lalu layani pelangganmu dalam 60 detik.</p>
-<div class="dua"><button class="utama kedua" id="langsung">Langsung main</button><button class="utama" id="belajar">Mulai belajar</button></div></div></section>
+<div class="dua"><button class="utama kedua" id="langsung">Langsung main</button><button class="utama" id="belajar">Mulai belajar</button></div><button class="ajak" id="ajak">Ajak temanmu main</button></div></section>
 <section class="layar" id="kelas" hidden><div class="pentas polos" id="papan"></div><div class="isi2"><div id="titik" role="img"></div><h2 id="judul" tabindex="-1"></h2><p id="teks"></p>
 <ul class="resep" id="resep" hidden></ul><div class="dua"><button class="utama kedua" id="balik">Kembali</button><button class="utama" id="lanjut"></button></div></div></section>
 <section class="layar" id="akhir" hidden><div class="isi2">
 <img id="kartu" alt="Kartu hasil">
 <input id="nama" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="Nama di kartu" aria-label="Nama di kartu">
-<button class="utama" id="unduh">Unduh untuk Story</button><p id="kabar" role="status"></p>
-<button class="utama kedua" id="ulang">Main lagi</button><a class="utama kedua" id="lihat" target="_top"></a></div></section>
+<button class="utama" id="bagi">Share ke Instagram</button><p id="kabar" role="status"></p>
+<div class="dua"><button class="utama kedua" id="unduh">Simpan gambar</button><button class="utama kedua" id="tantang">Ajak temanmu</button></div><button class="utama kedua" id="ulang">Main lagi</button><a class="utama kedua" id="lihat" target="_top"></a></div></section>
 </div>
 <script async src="musik.js" onload="window.musikSiap&&musikSiap()"></script>
 <script>
@@ -196,11 +196,25 @@ async function unduh(){
   const k=$('kabar'),f='domanic-blending.jpg';if(!hasil)return k.textContent='Kartunya masih disiapkan, coba sebentar lagi.';
   try{
     if(unduhan){await unduhan.save({filename:f,data:hasil});k.textContent='Tersimpan. Tinggal unggah ke Story.';return}
-    const fl=new File([hasil],f,{type:'image/jpeg'});
-    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[fl]})){await navigator.share({files:[fl]});return}
     const a=document.createElement('a');a.href=URL.createObjectURL(hasil);a.download=f;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);k.textContent='Kalau belum tersimpan, tekan lama gambarnya lalu simpan.';
   }catch(e){k.textContent=e&&(e.code==='declined'||e.name==='AbortError')?'':'Belum bisa diunduh di sini. Tekan lama gambarnya, lalu simpan.'}
 }
+// Instagram tidak bisa dibuka langsung ke Story dari web, jadi lewat lembar berbagi HP
+async function bagi(){
+  const k=$('kabar');if(!hasil)return k.textContent='Kartunya masih disiapkan, coba sebentar lagi.';
+  const fl=new File([hasil],'domanic-blending.jpg',{type:'image/jpeg'});
+  if(!unduhan&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[fl]})){
+    k.textContent='Pilih Instagram, lalu Story.';
+    try{await navigator.share({files:[fl]});return}catch(e){if(e&&e.name==='AbortError')return k.textContent=''}}
+  await unduh();if(!unduhan)k.textContent='Simpan gambarnya, lalu unggah ke Story Instagram. Bisa juga tekan lama gambarnya.';
+}
+async function ajak(teks){kabari('invite');
+  const url='https://domanicscent.com/blending';
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({title:'Domanic Blending',text:teks,url})}catch(e){if(e&&e.name==='AbortError')return}
+  open('https://wa.me/?text='+encodeURIComponent(teks+' '+url),'_blank','noopener');
+}
+$('bagi').onclick=()=>{kabari('share');bagi()};$('ajak').onclick=()=>ajak('Coba deh, belajar racik parfum sambil main. Cuma 60 detik, gratis.');
+$('tantang').onclick=()=>{const t=TINGKAT[tingkat(S.nilai)];ajak(S.n?`Aku jadi ${(t[1]+' '+t[2]).trim()} di Domanic Blending, skorku ${S.nilai}. Kamu bisa lebih tinggi?`:'Coba deh, racik parfum dalam 60 detik. Ternyata nggak gampang.')};
 $('unduh').onclick=()=>{kabari('download');unduh()};let jeda;$('nama').oninput=()=>{try{localStorage.setItem('racik-nama',$('nama').value)}catch(e){}hasil=null;clearTimeout(jeda);jeda=setTimeout(gambarKartu,250)};$('nama').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 try{$('nama').value=localStorage.getItem('racik-nama')||''}catch(e){}
 gbrSuara();
